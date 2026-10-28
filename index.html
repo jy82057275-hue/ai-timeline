@@ -240,9 +240,9 @@ header{padding-bottom:6px}
 <header>
   <div class="h-kicker">ARTIFICIAL INTELLIGENCE</div>
   <h1>AI 发展时间轴</h1>
-  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——61 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
+  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——62 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
   <div class="h-stats">
-    <span class="stat"><b>61</b> 个节点</span>
+    <span class="stat"><b>62</b> 个节点</span>
     <span class="stat"><b>1950—2030</b> 跨越 80 年</span>
     <span class="stat"><b>26</b> 个国内节点</span>
     <span class="stat"><b>18</b> 个国外节点</span>
@@ -700,7 +700,13 @@ photo:null,
 hover:"AI 娘不但会唱歌卖萌,还开始打架了——AI 女子格斗动画和 AI 娘化账号,一周内占领 B站。",
 story:[{t:"2026年,B站 上出现了一批**AI 女子格斗动画**:用 AI 生成的格斗角色(比如「未来视 Mira vs 神域达人紫苑」的决赛第五回合),动作流畅、画风精致,与真人动画难以分辨。同期,快科技的标题是《短短一周时间里 B站 被 DeepSeek 狠狠入侵了》——大量 AI 娘化账号集中出现,发唱歌、聊天、格斗视频。AI 娘从「被使用」变成了「被观看」和「被消费」。"}],
 bio:null},
-{n:61,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:61,date:"2026",title:"AI 立绘之争:游戏圈用 AI 画立绘,画出人命",cat:"concept",catLabel:"概念·行业",stars:5,badge:"绘",
+precise:"2026年,《异环》《拂晓》《胜利女神》等游戏被曝用AI立绘,玩家集体抵制;《英雄联盟》前画师控诉AI毁掉美术心血",
+photo:null,
+hover:"「降本就要降价」——游戏行业第一批 AI 立绘,换来的是玩家和画师的双重怒火。",
+story:[{t:"2026年,游戏行业爆发了多起 **AI 立绘之争**:米哈游系《异环》被曝使用 AI 生成角色立绘,官方回应「正在审查」,玩家吵翻:「降本了就要降价」;《拂晓》制作人承认部分立绘使用 AI 辅助;《胜利女神》制作人金亨泰分享 AI 角色图,遭网友抗拒;《英雄联盟》前画师公开吐槽「AI 毁掉美术心血」。另一面是画师的生存危机:36氪报道《23万一场的画师生死局》,澎湃追问《如何证明 AI 偷了我的创意?》。**AI 图越强,画师的「不可替代性」越成为争论焦点。**"}],
+bio:null},
+{n:62,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -803,7 +809,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=61){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=62){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
