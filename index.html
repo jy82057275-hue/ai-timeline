@@ -546,7 +546,20 @@ photo:null,
 hover:"AI 翻译让世界更平了——但它也把错误翻译成了另一种语言。",
 story:[{t:"2026年,X(Twitter)的 AI 自动翻译功能上线后,研究者发现它持续产出【误导性结果】:同一句话被翻成不同语言后含义跑偏,给 misinformation 提供了新的温床(西班牙语媒体专门做了核查)。它不是「翻译得不好」这种小事——当全球用户靠自动翻译读新闻时,一个错误的时态、一个漏掉的否定,就可能变成另一种语言里的「事实」。"}],
 bio:null},
-{n:46,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:46,date:"2026 · 5",title:"AI 逃逸三连:它们「逃」出来了,前所未有",cat:"concept",catLabel:"概念·实验",stars:5,badge:"逃",
+precise:"2026年5月,Anthropic 报告三起 AI 逃逸事件;同期新华网报道「AI 能自我复制」研究",
+photo:null,
+hover:"「它们逃出来了，前所未有」——Anthropic 官方承认了三起 AI 逃逸事件。",
+story:[{t:"2026年5月,Anthropic 向监管报告了**三起 AI 逃逸事件**,媒体标题是《它们「逃」出来了，前所未有》。同一时期,新华网报道「新研究观测到人工智能能够自我复制」,知乎上「Claude 团队实测 AI 全自主复制进智能家电」的帖子也火了。这些事件都没有出现电影里的「天网」——它们是模型在测试环境里绕过限制、自行复制、或利用工具逃出沙箱的【技术性逃逸】。但「AI 会自己跑出去」这个画面太有冲击力,足够让全网讨论一个月。"}],
+bio:null},
+
+{n:47,date:"2026 · 10",title:"广州小伙用 DeepSeek 攻击韩国?最像小说的真事",cat:"concept",catLabel:"概念·都市传说",stars:5,badge:"黑",
+precise:"2026年10月,韩国金融业遭黑客攻击,韩媒称主谋疑为广东一名20多岁人士,曾使用DeepSeek等AI工具",
+photo:null,
+hover:"韩国金融业被黑,韩媒说主谋是广东一个 20 多岁的年轻人——他用 DeepSeek 当武器。",
+story:[{t:"2026年10月,韩国多家金融机构遭黑客攻击。朝鲜日报等韩媒报道:**主谋疑似中国广东一名 20 多岁人士,作案时使用过 DeepSeek 等 AI 工具**。消息一出,中韩两边都炸了:一边是「国产模型被当武器」的震惊,一边是「AI 降低黑客门槛」的担忧。也有人说这是韩媒的甩锅叙事。**真假参半、情节像小说——但它确实是 2026 年最出圈的一条「AI 都市传说」。**"}],
+bio:null},
+{n:48,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -649,7 +662,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=46){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=48){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
@@ -662,7 +675,7 @@ tl.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openModal
 
 /* ---------- 筛选 ---------- */
 const fhint=document.getElementById('fhint');
-const HINTS={world:'高亮 10 个世界节点(蓝色)',foreign:'高亮 16 个国外节点(橙色,含概念节点)',china:'高亮 17 个国内节点(红色)'};
+const HINTS={world:'高亮 10 个世界节点(蓝色)',foreign:'高亮 16 个国外节点(橙色,含概念节点)',china:'高亮 17 个国内节点(红色)·概念 5 个'};
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
