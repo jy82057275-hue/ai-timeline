@@ -559,7 +559,34 @@ photo:null,
 hover:"韩国金融业被黑,韩媒说主谋是广东一个 20 多岁的年轻人——他用 DeepSeek 当武器。",
 story:[{t:"2026年10月,韩国多家金融机构遭黑客攻击。朝鲜日报等韩媒报道:**主谋疑似中国广东一名 20 多岁人士,作案时使用过 DeepSeek 等 AI 工具**。消息一出,中韩两边都炸了:一边是「国产模型被当武器」的震惊,一边是「AI 降低黑客门槛」的担忧。也有人说这是韩媒的甩锅叙事。**真假参半、情节像小说——但它确实是 2026 年最出圈的一条「AI 都市传说」。**"}],
 bio:null},
-{n:48,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:48,date:"2026 · 10",title:"中国:「人工智能+」行动进入国常会",cat:"china",catLabel:"国内·政策",stars:4,badge:"政",
+precise:"2026年10月17日,国务院常务会议听取「人工智能+」行动进展汇报",
+photo:null,
+hover:"中国的路线很明确:不拼改名,拼落地——「人工智能+」写进国务院常务会议。",
+story:[{t:"2026年10月17日,李强总理主持召开国务院常务会议,听取「人工智能+」行动进展汇报。中国 AI 政策的重点从来不是「改名」或「禁词」,而是【产业落地】:AI+制造、AI+医疗、AI+教育,以及算力基建。同一时间,舆论场还在讨论「中国 AI 禁令」的传闻(正义网专门做了解释)。一句话对比:美国在改名(AI→SI),中国在落地(人工智能+)。"}],
+bio:null},
+
+{n:49,date:"2026",title:"法国:Mistral 发新模型 Chonk,主权 AI 的倔强",cat:"foreign",catLabel:"国外·法国",stars:4,badge:"法",
+precise:"2026年,法国 Mistral 发布新模型 Chonk,主打「主权 AI」(Sovereign AI)",
+photo:null,
+hover:"「欧洲要有自己的 AI」——Mistral 的 Chonk,是法国对硅谷的回答。",
+story:[{t:"2026年,法国 Mistral 发布新模型「Chonk」, AFP 的报道标题是「France's Mistral unveils latest model in sovereign AI push」——主权 AI 的推进。在欧洲被美国模型全面压制、又受欧盟 AI 法案约束的环境下,Mistral 是「欧洲 AI 自立」最后的门面:模型不一定最强,但必须是自己家的。这也是为什么 Chonk 的发布在欧洲被当成「战略事件」而不是「产品发布」。"}],
+bio:null},
+
+{n:50,date:"2026",title:"加拿大:BOREAL-250M 与 Cohere North,主权 AI 的另一条路",cat:"foreign",catLabel:"国外·加拿大",stars:3,badge:"加",
+precise:"2026年,加拿大 GestaltLabs 发布主权模型 BOREAL-250M;Cohere 发布平台 North",
+photo:null,
+hover:"加拿大也想有「自己的 AI」——一个 250M 的小模型,加一个企业级 Agent 平台。",
+story:[{t:"2026年,加拿大的两条 AI 线一起冒头:一是 GestaltLabs 在 HuggingFace 发布 BOREAL-250M,自称「主权加拿大 AI」(Sovereign Canadian AI)——只有 2.5 亿参数,是「小而自主」的代表;二是加拿大本土公司 Cohere 发布新平台「North」,主打企业级 agent 能力。跟中美比,加拿大的路线是「不拼大模型,拼主权与企业落地」。"}],
+bio:null},
+
+{n:51,date:"2026 · 10",title:"AI 视频骗过人脸识别:江苏 36 人获刑",cat:"china",catLabel:"国内·安全",stars:5,badge:"脸",
+precise:"2026年9-10月,江苏仪征破获 AI 视频攻破「刷脸」认证特大案件,36人获刑;10月底「AI视频骗过人脸识别」上热搜",
+photo:null,
+hover:"几张照片就能生成你点头、眨眼、摇头的视频——然后盗刷你的账户。这不是科幻,是已经判刑的案子。",
+story:[{t:"2026年9月,江苏仪征破获一起特大新型网络犯罪案:犯罪团伙用 AI 生成视频攻破「刷脸」认证防线——只要几张人物照片,AI 就能生成「点头、摇头、眨眼」的动态视频,骗过金融/购物平台的活体检测,然后盗取个人信息、盗刷账户。**36 人获刑。** 2026年10月底,「AI 视频已能逃过人脸识别系统」冲上热搜,提醒用户:涉转账、核验务必多重核实。这是 2026 年最典型的「AI 犯罪落地」事件——不是电影,是判决书。"}],
+bio:null},
+{n:52,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -662,7 +689,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=48){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=52){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
