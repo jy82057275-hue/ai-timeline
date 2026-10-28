@@ -240,9 +240,9 @@ header{padding-bottom:6px}
 <header>
   <div class="h-kicker">ARTIFICIAL INTELLIGENCE</div>
   <h1>AI 发展时间轴</h1>
-  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——60 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
+  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——61 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
   <div class="h-stats">
-    <span class="stat"><b>60</b> 个节点</span>
+    <span class="stat"><b>61</b> 个节点</span>
     <span class="stat"><b>1950—2030</b> 跨越 80 年</span>
     <span class="stat"><b>26</b> 个国内节点</span>
     <span class="stat"><b>18</b> 个国外节点</span>
@@ -694,7 +694,13 @@ photo:null,
 hover:"「AI 大肥鱼百合垃圾」——外国网友一开始这么骂,后来亲自开了大会员。",
 story:[{t:"2026年,B站 网友做的 DeepSeek×Claude 恋爱番传到海外,媒体标题是《B站网友做的 DeepSeek 和 Claude 恋爱番,把老外嗑拉了》。一位外国网友的经历成了名场面:**从吐槽「AI 大肥鱼百合垃圾」,到亲自开大会员,彻底沦陷**(游民星空记录)。同期还有「不喜欢性转马尔福?老外:至少你没在 B站刷 AI 百合 CP」的梗。**AI 娘文化第一次反向输出——不是靠技术,是靠磕 CP。**"}],
 bio:null},
-{n:60,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:60,date:"2026",title:"AI 娘战斗:B站 的 AI 女子格斗与「账号井喷」",cat:"concept",catLabel:"概念·文化",stars:4,badge:"战",
+precise:"2026年,B站 出现 AI 女子格斗动画(如「未来视 Mira vs 神域达人紫苑」);同期「短短一周 B站 被 DeepSeek 狠狠入侵」",
+photo:null,
+hover:"AI 娘不但会唱歌卖萌,还开始打架了——AI 女子格斗动画和 AI 娘化账号,一周内占领 B站。",
+story:[{t:"2026年,B站 上出现了一批**AI 女子格斗动画**:用 AI 生成的格斗角色(比如「未来视 Mira vs 神域达人紫苑」的决赛第五回合),动作流畅、画风精致,与真人动画难以分辨。同期,快科技的标题是《短短一周时间里 B站 被 DeepSeek 狠狠入侵了》——大量 AI 娘化账号集中出现,发唱歌、聊天、格斗视频。AI 娘从「被使用」变成了「被观看」和「被消费」。"}],
+bio:null},
+{n:61,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -797,7 +803,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=60){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=61){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
