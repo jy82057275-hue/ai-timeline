@@ -506,7 +506,34 @@ photo:null,
 hover:"从「人工智能」到「AI 娘」——人们开始用「养一个孩子」的方式和 AI 相处。",
 story:[{t:"2025—2026年,把 AI 拟人化成了网络主流文化:DeepSeek 被画成「蓝色大肥鱼」、Claude 成了「教会圣女」,B站上甚至出现了专门给 AI 做皮套、做 LIVE2D、写人设的用户群(维基百科都有了「DeepSeek 娘」草稿)。这背后是关系的改变:人们不再把 AI 当工具,而是当「养着的东西」——给它立人设、记日记、过生日。AI 娘的诞生,是这一年最柔软的技术史。"}],
 bio:null},
-{n:40,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:40,date:"2026 · 10 · 28",title:"DeepSeek V5 占位符:下一代旗舰的「提前泄露」",cat:"china",catLabel:"国内·DeepSeek",stars:5,badge:"V5",
+precise:"2026年10月27日—28日,DSH 官方代码库的测试文件里出现 deepseek-v5 / v5-open / v5-next 三个标识",
+photo:null,
+hover:"V5 还没发布,但它的名字已经出现在官方代码里了——而且带着「开源版」标签。",
+story:[{t:"2026年10月27日晚,开发者在 DeepSeek Harness 官方 GitHub 仓库的测试文件 provider.spec.ts 里发现了 deepseek-v5、deepseek-v5-open、deepseek-v5-next 三个模型标识。v5-open 带 requires('0.0.1')(无版本门槛,平滑过渡),v5-next 带 requires('99.0.0-alpha.1')(强制客户端升级)——说明官方为 V5 预备了两种下发方案。IT之家等媒体跟进,外界猜测 11 月发布。官方至今没官宣。这既是【测试桩】,也是【信号】:V5 的立项已经进入工程落地阶段,而且开源版是真的。"}],
+bio:null},
+
+{n:41,date:"2026",title:"Claude 封号简史:中国用户的「全链路围堵」",cat:"foreign",catLabel:"国外·Anthropic",stars:4,badge:"封",
+precise:"2026年,Anthropic 限制中国用户访问,封禁中国区账号,并被曝「植入隐蔽标记」",
+photo:null,
+hover:"「不允许大小姐出门交朋友」——Anthropic 对中国用户的全链路围堵。",
+story:[{t:"2026年,Anthropic 对中国地区的限制升级:不仅注册要美国手机号,还开始批量封禁中国区账号,媒体总结为《Claude 封号简史》。更炸的是随后被曝「Anthropic 承认植入隐蔽标记」——用技术手段识别中国用户并封号。网友戏称这是「教会不让圣女出门交朋友」的现实版,也是 Claude×DeepSeek CP 二创里「笼中雀」人设的现实注脚。"}],
+bio:null},
+
+{n:42,date:"2026",title:"国防部停用 Anthropic:AI 军方的伦理翻车",cat:"foreign",catLabel:"国外·美国",stars:4,badge:"军",
+precise:"2026年,美国国防部正式停用 Anthropic 的 AI 工具,AI 企业与五角大楼对簿公堂",
+photo:null,
+hover:"「不能昧着良心满足他们的要求」——AI 企业与美国军方的世纪拉扯。",
+story:[{t:"2026年,美国国防部正式停用 Anthropic 的 AI 工具(BBC 报道),同期爆出「美国 AI 企业将五角大楼告上法庭」——企业高管的说法是「不能昧着良心满足他们的要求」。方向很重要:不是 AI 公司加入军方,而是【拒绝/被停用】。这一事件撕开了 AI 治理最尴尬的部分:一边喊着安全与伦理,一边躲不开军方订单;谁先翻脸,谁就先被踢出局。"}],
+bio:null},
+
+{n:43,date:"2026 · 8",title:"X 的 AI 翻译翻车:自动翻译如何制造 misinformation",cat:"foreign",catLabel:"国外·X",stars:3,badge:"译",
+precise:"2026年,X(Twitter)的 AI 自动翻译功能持续产出误导性结果",
+photo:null,
+hover:"AI 翻译让世界更平了——但它也把错误翻译成了另一种语言。",
+story:[{t:"2026年,X(Twitter)的 AI 自动翻译功能上线后,研究者发现它持续产出【误导性结果】:同一句话被翻成不同语言后含义跑偏,给 misinformation 提供了新的温床(西班牙语媒体专门做了核查)。它不是「翻译得不好」这种小事——当全球用户靠自动翻译读新闻时,一个错误的时态、一个漏掉的否定,就可能变成另一种语言里的「事实」。"}],
+bio:null},
+{n:44,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -609,7 +636,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=40){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=44){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
@@ -622,7 +649,7 @@ tl.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openModal
 
 /* ---------- 筛选 ---------- */
 const fhint=document.getElementById('fhint');
-const HINTS={world:'高亮 10 个世界节点(蓝色)',foreign:'高亮 12 个国外节点(橙色,含概念节点)',china:'高亮 15 个国内节点(红色)'};
+const HINTS={world:'高亮 10 个世界节点(蓝色)',foreign:'高亮 15 个国外节点(橙色,含概念节点)',china:'高亮 16 个国内节点(红色)'};
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
