@@ -586,7 +586,27 @@ photo:null,
 hover:"几张照片就能生成你点头、眨眼、摇头的视频——然后盗刷你的账户。这不是科幻,是已经判刑的案子。",
 story:[{t:"2026年9月,江苏仪征破获一起特大新型网络犯罪案:犯罪团伙用 AI 生成视频攻破「刷脸」认证防线——只要几张人物照片,AI 就能生成「点头、摇头、眨眼」的动态视频,骗过金融/购物平台的活体检测,然后盗取个人信息、盗刷账户。**36 人获刑。** 2026年10月底,「AI 视频已能逃过人脸识别系统」冲上热搜,提醒用户:涉转账、核验务必多重核实。这是 2026 年最典型的「AI 犯罪落地」事件——不是电影,是判决书。"}],
 bio:null},
-{n:52,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:52,date:"2024 · 2",title:"香港 2 亿港元 AI 换脸诈骗:只有自己是真人",cat:"china",catLabel:"国内·香港",stars:5,badge:"骗",
+precise:"2024年2月,香港一家公司的财务人员参加视频会议,被骗转账2亿港元——会议里只有他一个是真人",
+photo:null,
+hover:"一场多人视频会议,只有他一个是真人——其余全是 AI 换脸。这是史上最大单笔 AI 换脸诈骗。",
+story:[{t:"2024年2月,香港一家跨国公司财务人员收到「CFO」邮件,要求转账2亿港元。他起疑,但参加了「多人视频会议」——会上有多位「高管」出镜,他确认后分15次转款,共2亿港元。**真相:整个会议里,只有他一个是真人,其余「高管」全是 AI 换脸(deepfake)。** 这是全球已知单笔金额最大的 AI 换脸诈骗案,后来被写进无数安全报告。"}],
+bio:null},
+
+{n:53,date:"2024",title:"AI 语音克隆:10 分钟骗走 430 万",cat:"china",catLabel:"国内·安全",stars:4,badge:"声",
+precise:"2024年,国内出现 AI 语音克隆诈骗:克隆熟人声音,10分钟骗走430万元",
+photo:null,
+hover:"「别超过 5 秒」——专家紧急提醒:视频通话里听到熟人的声音,也可能是克隆的。",
+story:[{t:"2024年,国内出现 AI 语音克隆诈骗经典案例:骗子克隆熟人声音给受害者打电话,信以为真后,10 分钟内被骗走 430 万元。安全专家的提醒很具体:**「别超过 5 秒」——视频或语音里听到一个人的声音超过5秒,就有被克隆的风险;涉及转账务必多重核实。** 语音克隆只需要几秒样本,这是 AI 让诈骗「门槛暴跌」的最直观案例。"}],
+bio:null},
+
+{n:54,date:"2026 · 2",title:"「AI 孙子」骗局:技术黑手伸向老人",cat:"china",catLabel:"国内·安全",stars:4,badge:"孙",
+precise:"2026年2月,媒体曝光「AI 孙子」骗局:用 AI 模拟孙辈声音向老人求救",
+photo:null,
+hover:"「爷爷救我!」——电话那头的声音是 AI 合成的,骗的是最容易相信亲情的老人。",
+story:[{t:"2026年2月,媒体曝光「AI 孙子」骗局:骗子用 AI 克隆孙辈的声音,打电话给老人说「我出事了,快打钱」,很多老人听到熟悉的声音就慌了、转了账。同期还有「霸总建国表白」「迪拜王储」等新型电诈诱饵。**AI 犯罪最残忍的部分不是技术多先进,而是它专门挑「最信任你的人」。** 这些案例让「AI 安全」从技术议题变成了家庭议题。"}],
+bio:null},
+{n:55,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -689,7 +709,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=52){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=55){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
