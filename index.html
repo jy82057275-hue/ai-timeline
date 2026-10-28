@@ -240,9 +240,9 @@ header{padding-bottom:6px}
 <header>
   <div class="h-kicker">ARTIFICIAL INTELLIGENCE</div>
   <h1>AI 发展时间轴</h1>
-  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——67 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
+  <div class="h-sub">从图灵之问「机器能思考吗?」,到智能体冲出沙箱——68 个节点,看完七十六年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
   <div class="h-stats">
-    <span class="stat"><b>67</b> 个节点</span>
+    <span class="stat"><b>68</b> 个节点</span>
     <span class="stat"><b>1950—2030</b> 跨越 80 年</span>
     <span class="stat"><b>26</b> 个国内节点</span>
     <span class="stat"><b>18</b> 个国外节点</span>
@@ -757,7 +757,13 @@ photo:null,
 hover:"出发前一天晚上,名单里还没有黄仁勋。他在阿拉斯加中途登上了空军一号——英伟达的中国生意,想再争取一次。",
 story:[{t:"**2026年5月14日**,特朗普访华的随行名单里,直到出发前一晚都没有黄仁勋。但**他在最后一刻登上了飞机**——专机在阿拉斯加中途停靠时,黑色皮夹克、黑色双肩包,「正好赶上了」,白宫发言人确认。随行企业家还有马斯克、库克、拉里·芬克、苏德巍等近 20 家美国巨头,但**黄仁勋是唯一「最后一刻才加进来」的人**。背景是英伟达的中国业务**从 95% 到 0**:2022 禁 A100/H100 → A800/H800 → 2024 H20(1/6 算力)→ 2025-04 H20 停止(计提 45 亿美元,芯片业史上最大减值)→ 2025-12 特朗普放行 H200 → 2026-01-13 BIS 批准(25% 收入上交美国政府)→ **中国商务部随即暂停采购,称其「把芯片出口变成了技术租赁」**。到 2026-03,黄仁勋在 GTC 说 H200 重启生产,但谈判还没谈完。**一边是美国不准卖,一边是中国不要——老黄赶的这班飞机,两边都没讨好。**"}],
 bio:null},
-{n:67,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
+{n:67,date:"2026",title:"DSH 撞上「无法翻越的墙」:结果是卡巴斯基",cat:"concept",catLabel:"概念·趣闻",stars:3,badge:"墙",
+precise:"2026年,DSH 访问 api.deepseek.com 报 SELF_SIGNED_CERT_IN_CHAIN;排查后发现是卡巴斯基杀毒软件做HTTPS流量扫描、换签证书链",
+photo:null,
+hover:"DSH 以为撞上了墙,强攻半天——结果是卡巴斯基把它按在地上,最后只能请用户关掉它。",
+story:[{t:"2026年,一个让 DSH 用户抓狂的经典问题:**访问 api.deepseek.com 时报 `SELF_SIGNED_CERT_IN_CHAIN`**。DSH 排查了半天——换代理、改配置、重试、再重试——全部失败,像撞上一堵墙。最后的真相让所有人都无语:**是卡巴斯基(Kaspersky)杀毒软件在做 HTTPS 流量扫描(MITM),把证书链换签了**,DSH 拿到的是一张「假证书」。解决方案只有一个:**请用户关掉卡巴斯基的 HTTPS 扫描,或者把 DSH 加进白名单。** 更有意思的是,LINUX DO 上还有帖子哭诉《我真吐了,卡巴斯基连小龙虾都杀》——OpenClaw 也被它杀过。**AI 再强,也打不过杀毒软件的「合规拦截」。**"}],
+bio:null},
+{n:68,date:"面向 2030",title:"未来展望:站在智能时代的门口",cat:"world",catLabel:"世界",stars:0,badge:"🔮",future:true,
  precise:null,
  photo:null,
  hover:"下一个十年,AI 像电力一样无处不在。真正的问题不再是「机器能否思考」,而是我们如何与它共处。",
@@ -860,7 +866,7 @@ function openModal(n){
   });
 }
 function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}
-function stepModal(dir){const t=cur+dir;if(t>=1&&t<=67){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
+function stepModal(dir){const t=cur+dir;if(t>=1&&t<=68){openModal(t);modal.scrollTop=0;overlay.scrollTop=0}}
 window.closeModal=closeModal;window.stepModal=stepModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{
