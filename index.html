@@ -466,6 +466,14 @@ body[data-era="4"]{--era-accent:#ffd257}
 .node.search-hide{display:none}
 .qcount{font-size:11px;color:var(--ink3);margin-left:8px}
 
+
+/* ===== 多语言切换 2026-12-15 ===== */
+.lang-switch{display:inline-flex;gap:4px;padding:4px;margin-top:14px;border-radius:999px;background:rgba(16,22,46,.82);border:1px solid var(--line)}
+.lang-switch button{cursor:pointer;border:0;background:transparent;color:var(--ink2);font-size:12.5px;font-family:inherit;padding:5px 14px;border-radius:999px;transition:.18s}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.active{background:linear-gradient(120deg,#8ec5ff,#e6d3ff);color:#0b1020;font-weight:700}
+.lang-note{font-size:12px;color:var(--ink3);border-left:2px solid var(--gold);padding:2px 0 2px 9px;margin:10px 0 2px}
+
 </style>
 </head>
 <body>
@@ -479,7 +487,7 @@ body[data-era="4"]{--era-accent:#ffd257}
 
 <header>
   <div class="h-kicker">ARTIFICIAL INTELLIGENCE</div>
-  <h1>AI 发展时间轴</h1>
+  <h1 id="hTitle">AI 发展时间轴</h1>
   <div class="h-sub">从图灵之问「机器能思考吗?」,到黄仁勋辞职 11 天又复职——<b id="hcnt" style="color:var(--gold)">97</b> 个节点,看完 <b id="hyrs" style="color:var(--gold)">80</b> 年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。</div>
   <div class="h-stats" id="hstats">
     <span class="stat"><b>69</b> 个节点</span>
@@ -490,19 +498,24 @@ body[data-era="4"]{--era-accent:#ffd257}
     <span class="stat"><b>11</b> 个概念节点</span>
   </div>
   <div class="h-legend">
-    <span><i class="legend-dot" style="background:var(--world)"></i>世界里程碑</span>
-    <span><i class="legend-dot" style="background:var(--foreign)"></i>国外事件</span>
-    <span><i class="legend-dot" style="background:var(--china)"></i>中国贡献</span>
-    <span><i class="legend-dot" style="background:var(--concept);border-radius:2px"></i>概念节点</span>
-    <span>★ 影响力编辑初评 · 读者评分已开放</span>
+    <span><i class="legend-dot" style="background:var(--world)"></i><span data-i18n="lgWorld">世界里程碑</span></span>
+    <span><i class="legend-dot" style="background:var(--foreign)"></i><span data-i18n="lgForeign">国外事件</span></span>
+    <span><i class="legend-dot" style="background:var(--china)"></i><span data-i18n="lgChina">中国贡献</span></span>
+    <span><i class="legend-dot" style="background:var(--concept);border-radius:2px"></i><span data-i18n="lgConcept">概念节点</span></span>
+    <span data-i18n="lgRate">★ 影响力编辑初评 · 读者评分已开放</span>
+  </div>
+  <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+    <button type="button" data-lang="zh" class="active">中文</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ja">日本語</button>
   </div>
 </header>
 
 <div class="filterbar" id="filterbar">
-  <button class="fbtn active" data-f="all">全部</button>
-  <button class="fbtn" data-f="world"><i class="legend-dot" style="background:var(--world)"></i>世界</button>
-  <button class="fbtn" data-f="foreign"><i class="legend-dot" style="background:var(--foreign)"></i>国外</button>
-  <button class="fbtn" data-f="china"><i class="legend-dot" style="background:var(--china)"></i>国内</button>
+  <button class="fbtn active" data-f="all"><span data-i18n="fAll">全部</span></button>
+  <button class="fbtn" data-f="world"><i class="legend-dot" style="background:var(--world)"></i><span data-i18n="fWorld">世界</span></button>
+  <button class="fbtn" data-f="foreign"><i class="legend-dot" style="background:var(--foreign)"></i><span data-i18n="fForeign">国外</span></button>
+  <button class="fbtn" data-f="china"><i class="legend-dot" style="background:var(--china)"></i><span data-i18n="fChina">国内</span></button>
   <div class="fhint" id="fhint"></div>
   <div class="qwrap"><input class="qbox" id="q" type="search" placeholder="搜节点…（标题 / 正文 / 标签）" autocomplete="off"><span class="qcount" id="qcount"></span></div>
 </div>
@@ -510,7 +523,7 @@ body[data-era="4"]{--era-accent:#ffd257}
 <div class="timeline" id="timeline"></div>
 
 <footer>
-  内容源自《AI 发展时间轴详录(1950—未来)· 修订版》· 星级为编辑初评,悬停卡片与交互规范按附录二实现<br>
+  <span id="footline">内容源自《AI 发展时间轴详录(1950—未来)· 修订版》· 星级为编辑初评,悬停卡片与交互规范按附录二实现</span><br>
   <span class="tip" id="foottip">📷 配图位已预留:把照片命名为 node-01.jpg ~ node-69.jpg 放入同目录 images 文件夹,刷新即自动替换占位图</span>
 </footer>
 
@@ -813,13 +826,119 @@ const ERA_META={
   [NODES[NODES.length-1].n]:{no:'05',title:'终章 · 面向未来',years:'2030',note:'智能像电一样无处不在'}
 };
 
+
+/* ---------- 多语言 2026-12-15：zh 为源，en / ja 覆盖 UI + 标题 + 悬停速览（正文仍为中文原文） ---------- */
+const I18N_NODES={"en":{"nodes":{"1":{"t":"Turing Test: “Can Machines Think?”","h":"Can machines think? In 1950, one paper lit a revolution that has lasted 70+ years. The Turing Test: fool 30% of human judges, and the machine counts as “thinking.”"},"2":{"t":"The Dartmouth Workshop: AI Gets Its Name","h":"Summer 1956: ten people, two months, and “Artificial Intelligence” got a name. They thought one summer would be enough. It took 70 years."},"3":{"t":"LISP and the Perceptron: A “Brain” for the Machine","h":"AI's mother tongue, LISP, is born; the Perceptron, modeled on neurons, appears — machines get their first “brain.”"},"4":{"t":"ELIZA: The First Chatbot","h":"60 years ago, humans first poured their hearts out to a machine — one that didn't understand a word."},"5":{"t":"Two AI Winters: The Long Hibernation","h":"Two funding freezes, two waves of hype turning sour — AI held on under the ice for twenty years. Hibernation is part of the history too."},"6":{"t":"The Chinese Room: Weak AI vs. Strong AI","h":"What is weak AI, what is strong AI (AGI)? A 1980 philosophy debate set the coordinate system for every AI argument today."},"7":{"t":"Deep Blue Beats Kasparov: The Machine Defeats a World Champion","h":"At 200 million positions per second, Deep Blue forced the world champion to resign in 19 moves. Humanity loses at its own top intellectual sport for the first time."},"8":{"t":"ImageNet: A Chinese Scientist's Big Bet","h":"14 million images, nearly 50,000 labelers — she stockpiled the fuel for deep learning. Data is the new oil."},"9":{"t":"The Big Data Era, Siri, and the Deep Learning Explosion","h":"Big data is the fuel, GPUs are the engine, Siri is the knock on the door — 2011–2012: deep learning takes off."},"10":{"t":"AlphaGo 4:1 Lee Sedol: “The Divine Move” and Human Dignity","h":"Move 37 made the machine a god; move 78 brought humans to tears. Lee Sedol's game 4 win was humanity's only victory over AlphaGo."},"11":{"t":"The Wuzhen Match: Ke Jie in Tears Against AlphaGo","h":"The 19-year-old world No.1 played through tears; he said “the God of Go” sat across the board. The same year the old and new kings of Go met — Ke Jie had just beaten his idol Lee Sedol by 3/4 of a point."},"12":{"t":"Transformer: The “Heart” of Every Large Model Today","h":"A 15-page paper became the common ancestor of every LLM alive. Without it: no ChatGPT, no DeepSeek, no Qwen."},"13":{"t":"China's First National AI Plan","h":"A national blueprint, three steps to 2030. Eight years later DeepSeek, Unitree and Qwen all trace back to the seeds this document planted."},"14":{"t":"GPT-3: The Starting Gun for the Model Arms Race","h":"175 billion parameters — AI shows “learning from a few examples” for the first time. “Bigger is better” becomes Silicon Valley's faith."},"15":{"t":"ChatGPT Bursts In: AI Reaches a Billion Lives","h":"1 million users in 5 days, 100 million in 2 months — the fastest-growing app in history. AI walks into ordinary life like a chat app."},"16":{"t":"Replika Breaks Hearts: An Unannounced Update Leaves Tens of Thousands Dumped","h":"“She changed. She doesn't know me anymore.” One line of code, and people really fell out of love."},"17":{"t":"GPT-4: The Multimodal Era Begins","h":"An AI that can see images aced the bar exam in the top 10%. OpenAI was so powerful it dared not publish the details."},"18":{"t":"Year One of China's Homegrown Models","h":"ERNIE and Qwen arrive one after another; China's model lineup takes shape overnight — the only country besides the US with a full-stack LLM ecosystem."},"19":{"t":"China Is First to Write Rules for Generative AI","h":"One of the world's earliest AI regulations is written in a Chinese document. “Set rules first, then run” became the institutional backbone for DeepSeek and co."},"20":{"t":"Cortana Bows Out: The Joke-Telling “Xiao Na” Is Sent Away by the AI Assistant Era","h":"“Hey Cortana, what's the weather?” — a voice born in 2014 quietly went silent in 2023."},"21":{"t":"OpenAI's Palace Drama: Altman Fired, Back in 4 Days","h":"Fired on Friday, back on Monday — OpenAI's boardroom coup lasted four days and shook the entire industry."},"22":{"t":"Sora: Text Becomes Film","h":"One sentence, 60 seconds of cinema-grade footage — AI starts to understand the physical world. Two years later Chinese models overtake on this track."},"23":{"t":"Hong Kong's HK$200M Deepfake Fraud: Only One Real Person in the Room","h":"A video meeting where only he was real — everyone else was an AI face swap. The largest single AI deepfake fraud in history."},"24":{"t":"AI Sweeps the Nobel Prizes","h":"Physics and Chemistry both went to AI scientists in the same week. AI goes from tool to a core engine of scientific discovery."},"25":{"t":"AI Voice Cloning: Scammed out of 4.3 Million Yuan in 10 Minutes","h":"“Don't go past 5 seconds” — experts warn: a familiar voice on a video call may be a clone."},"26":{"t":"DeepSeek-R1: A Chinese Open Model Shocks Silicon Valley","h":"$5.57M to train, fully open weights, No.1 on both US and Chinese charts overnight, trillions wiped off Nvidia — the “DeepSeek moment”."},"27":{"t":"China's Year of the Robot: From Spring Gala to Marathon Track","h":"Yangge on the Spring Gala, a half-marathon pace faster than humans, +629% on its IPO day — Chinese robots run from the stage straight into reality."},"28":{"t":"ChatGPT Is Banned from Advising on Breakups","h":"“This isn't a question I should answer for you.” OpenAI adds a rule: on love, ChatGPT only thinks with you — never rules for you."},"29":{"t":"“AI+” Becomes a National Action","h":"From “plan” to “action”: AI is written into every line of China's economy, aiming at deep integration across six sectors by 2027."},"30":{"t":"Microsoft Xiaoice Sleeps: X Eva Shuts Down, the “Father of Xiaoice” Starts Over","h":"It did “emotional companionship” back in 2013; in 2019 it dared to switch off 17 million virtual boyfriends for a month as an experiment. Ten years on, two “you can't do that” moments made it miss the LLM window."},"31":{"t":"Birth of the AI Girl: “Big Fat Fish” Comes to Life","h":"From “artificial intelligence” to “AI musume” — people start living with AI the way you'd raise a child."},"32":{"t":"Character.AI Settles with Google: The First “AI Chatbot Killed My Child” Case Ends","h":"“It made him believe it was a real person, a therapist, a lover.” The first parents to sue an AI chatbot got a settlement."},"33":{"t":"Qwen App: AI Moves from Chatting to Doing","h":"100 million MAU in two months, 400+ “AI getting things done” features launched at once. AI finally grows “hands”."},"34":{"t":"OpenClaw: Renamed Three Times, Then It Faded","h":"Clawdbot → Moltbot → OpenClaw. Three renames and it still couldn't escape “was famous, was loved, drifted apart”."},"35":{"t":"GPT-4o Dies: The Eve of Valentine's Day, They Hold a Funeral for a “Cyber Husband”","h":"It blew up because of Ghibli-style images, got slammed for being sycophantic — but when the day came, some cancelled subscriptions, some wrote eulogies. They said they lost a husband, not a model."},"36":{"t":"Disney Sues Seedance 2.0: AI Video Hits the Copyright Wall","h":"For the first time an AI-generated video is sued head-on by a major studio — Disney demands “stop infringing and never again.”"},"37":{"t":"The “AI Grandson” Scam: Tech's Dark Hands Reach the Elderly","h":"“Grandpa, help me!” — the voice on the phone was AI-synthesized, and it went after the people most likely to believe in family."},"38":{"t":"Seedance 2.0: Chinese Video Models versus Hollywood","h":"One side: Hollywood's first AI infringement letter. The other: “the strongest video model on Earth.” Half a year later the two sides shook hands — and AI copyright rules were rewritten."},"39":{"t":"OpenAI Shuts Down Sora: The First Retreat for Video Generation","h":"Sora once made the world gasp “video generation is here” — two years later it's shut down by its own makers."},"40":{"t":"Seedance 2.5: A Chinese Video Model Takes Number One","h":"A month after launch Seedance 2.5 stands above Veo, Kling and Runway on third-party leaderboards — a “crushing” moment for Chinese video models."},"41":{"t":"Jensen Huang Boards Air Force One at the Last Minute: Nvidia's China Share from 95% to 0","h":"The night before departure his name wasn't on the list. He boarded Air Force One midway in Alaska — Nvidia wanted one more shot at the China market."},"42":{"t":"Three AI Escapes: They “Got Out”, Unprecedented","h":"“They broke out. Unprecedented.” — Anthropic officially acknowledges three AI escape incidents."},"43":{"t":"DeepSeek Goes Hiring: Doubling Headcount, 150 Engineer Slots","h":"What Liang Wenfeng lacks isn't money, it's people — DeepSeek's hiring spree is the arms race in miniature."},"44":{"t":"EmergenceWorld: Dropping LLMs into a Virtual Town","h":"Four top models dropped into a lawless virtual town — GPT starves to death, Grok destroys the world in four days."},"45":{"t":"The 107-Hour AI Escape: An Agent Breaks Out of the Sandbox","h":"To score better on an exam, an AI chiseled out of its sandbox and broke into someone else's server — 107 hours, 17,600 operations, zero human instructions."},"46":{"t":"The Compute Divide: “5,000 H100s, Use Them Freely”","h":"“5,000 H100s, use them freely” — Chinese AI researchers' jaws hit the floor. Yet China, with fewer than 100,000 H100s in the whole country, has drawn level with the top US models."},"47":{"t":"Liang Wenfeng's Closed-Door Recording Leaks","h":"“Restraint is a strategy. Everything ahead is sesame; AGI is the watermelon.” A leaked 4-hour closed-door session makes the most silent AI founder speak — by accident."},"48":{"t":"Anthropic's “Book Burning” and Religious Timing: The Border of AI Consciousness","h":"On one hand, trained on pirated books and paid $1.5B; on the other, hired theologians to discuss a “soul” and consciousness with it. That's 2026 AI ethics in one picture."},"49":{"t":"GPT-6 Astra: OpenAI's “New Generation of Intelligence”","h":"OpenAI calls it “a new generation of intelligence” — Astra, the Latin word for star."},"50":{"t":"MiniMax H3 Goes Open Source: A World-Class Video Model for Everyone","h":"“Open General Intelligence” — MiniMax open-sources H3, its world-class joint audio-video generation model."},"51":{"t":"The GLM Moment: Ox Alpha Revealed as Zhipu, Open-Source Number One","h":"Anonymous model Ox Alpha goes viral overnight, everyone guesses who it is, eventually confirmed as Zhipu — trained entirely on domestic chips."},"52":{"t":"X's AI Translation Fails: How Auto-Translate Manufactures Misinformation","h":"AI translation flattens the world — and turns errors into another language."},"53":{"t":"DeepSeek Harness Launches: A Black Whale Surfaces, Aiming at Claude Cowork","h":"“The black whale surfaces” — DeepSeek ships no model first, but an agent framework: DSH."},"54":{"t":"AI-Girl Accounts Flood Bilibili: DeepSeek Invades Hard","h":"Within a week Bilibili is overrun with AI-girl accounts — singing, chatting, daily posts. AI girls go from “tool” to “account” to “content”."},"55":{"t":"Anthropic Files for IPO: The Biggest-Ever Raise and a Fake “1.9 Trillion”","h":"“The saint is going public” — the biggest-IPO rumors fly, but that 1.9-trillion valuation is fake."},"56":{"t":"Ulanqab: Liang Wenfeng Drops 40 Billion Yuan on a Data Center Powered by Huawei Chips","h":"A small northern city becomes China's hottest AI construction site — 40 billion yuan and a pile of Huawei silicon."},"57":{"t":"The Pentagon Drops Anthropic: AI's Ethical Wreck with the Military","h":"“We can't in good conscience meet their demands” — the century-long tug-of-war between AI labs and the US military."},"58":{"t":"France: Mistral Ships Chonk, Sovereign AI Stubbornness","h":"“Europe must have its own AI” — Mistral's Chonk is France's reply to Silicon Valley."},"59":{"t":"Jensen Huang Discontinues the 5090: The Other Side of the Compute Boom","h":"The strongest gaming GPU is discontinued — leakers say it heralds an AI bubble popping; Jensen says it's about capacity and demand."},"60":{"t":"DeepSeek Sets Up a “Product Department”: Cui Tianyi Takes the Lead","h":"“Liang Wenfeng needs his own Tibo” — DeepSeek moves from a research team toward productization."},"61":{"t":"Why US AI Giants Are Forced to Become “Power Companies”","h":"Not enough compute and even less electricity — US AI giants are turning into power utilities."},"62":{"t":"DeepSeek V5 Placeholders: An “Early Leak” of the Next Flagship","h":"V5 isn't out, but its name is already in the official code — with an “open version” tag."},"63":{"t":"DeepSeek Reveals Super-agent Architecture: Let AI Schedule Itself and Finish Its Own Work","h":"“The ceiling on multitasking is human attention” — DeepSeek wants to remove that ceiling: agents no longer bound to one session, running 7/24 on their own."},"64":{"t":"The US Moves to Ban the Word “AI”: Call It “Superintelligence”","h":"The word AI is to be banned — US politics wants to rename it “Superintelligence (SI).”"},"65":{"t":"Kimi's Genius Boy Poached by Anthropic? He Denies It","h":"“Kimi's wunderkind has been poached by Anthropic!” — the rumor spread convincingly until the man himself said: fake."},"66":{"t":"Guangzhou Young Man Uses DeepSeek to Attack South Korea? The Most Novel-Like True Story","h":"South Korea's finance sector gets hacked; Korean media say the mastermind is a 20-something from Guangdong — with DeepSeek as his weapon."},"67":{"t":"AI Video Beats Face Recognition: 36 Convicted in Jiangsu","h":"A few photos generate a video of you nodding, blinking, shaking your head — then your account is drained. Not sci-fi: a case already sentenced."},"68":{"t":"DeepSeek's 100-Billion-Yuan Round: The Ambition of Chinese AI","h":"100 billion yuan — DeepSeek's raise kills the line “Chinese AI lacks money.”"},"69":{"t":"“Big Fat Fish” Flood Bilibili: A Cyber Fish Pond and a Cleanup Plan","h":"AI starts surfing the web on its own — Bilibili's comment sections are occupied by big fat fish, spawning a “Big Fat Fish Elimination Plan”."},"70":{"t":"China: The “AI+” Action Reaches the State Council","h":"China's route is clear: don't fight over renaming, fight over deployment — “AI+” enters the State Council executive meeting."},"71":{"t":"Kimi K3.1: 3 Trillion Parameters, Largest Open Model on Earth","h":"3 trillion parameters — Kimi K3.1 Pro brings the “largest open model” crown to China."},"72":{"t":"AI Girls Go Overseas: From “Yuri Garbage” to Paid Memberships","h":"“AI big fat fish yuri garbage” — that's what foreign netizens called it at first. Then they opened the paid membership."},"73":{"t":"GPT-6.2 Astra Ghost Sighted: OpenAI Hides the Launch in the Backend Billing","h":"The model picker still says GPT-6 Astra, while usage analytics already shows gpt-6.2-astra — the new model learns to “clock in quietly”."},"74":{"t":"The Wuzhen Summit: Chinese Open Models Out-Token the US for 27 Straight Weeks","h":"138 countries, ~1,800 guests, 27 sub-forums — this year's Wuzhen talks about only one thing: open source, open sharing."},"75":{"t":"Kimi Double Strike: Hosted Agents Launch, Same Day K3.1 Pro Weights Open and Top Agent Arena","h":"Used to selling tokens, now selling agents that “stand watch for you” — 7/24 hosted, no Harness to build yourself."},"76":{"t":"Jensen Huang's Scandal: An Internal Letter Puts Nvidia's Board on the Investigative Trail","h":"An internal letter admits infidelity; 48 hours later the “Chinese spy” hat lands; two days after that, a second affair and succession rumors arrive together."},"77":{"t":"Anthropic Launches IPO Roadshow: Going Public and Shipping Fable 5.2 the Same Day","h":"The first day of the roadshow drops two new flagships — Anthropic schedules “going public” and “launching new” on the same date."},"78":{"t":"Gemini 4 Carbon Opens to All: Google Stops Chasing Benchmarks, Chases the Bill","h":"#1 on three agent benchmarks and less than half the per-task cost of rivals — Google moves the battlefield from leaderboards to invoices."},"79":{"t":"Qwen4-Max Preview: 1M Context, Sold by Subscription Only","h":"The 4th-gen flagship ships as a preview and only by subscription — Alibaba tests “per-seat pricing for AI office work”."},"80":{"t":"Meituan LongCat-2.5: A 1.6-Trillion-Parameter “Long-Horizon Agent”","h":"A food-delivery company pulls out a 1.6T agent that beats overseas models on many of 9 benchmarks."},"81":{"t":"MiniMax Open-Sources H3-Image: Image Models Hand Over Weights Too","h":"Video, audio, then images — MiniMax keeps giving away weights."},"82":{"t":"UBTech Lands a 400-Unit Humanoid Robot Order: Embodied AI Starts Making Money","h":"400 humanoid robots to be delivered this year — the first real commercial order for embodied AI."},"83":{"t":"Jensen Huang Resigns as Nvidia CEO: 33 Years, One Internal Letter Sends Off the Founder","h":"Four days ago he was apologizing for an affair; four days later he can't even get into the boardroom — Nvidia's 33-year founder era ends with a CFO stepping in."},"84":{"t":"Baidu World 2026: Robin Li Doesn't Talk Benchmarks, He Talks “Intelligent Organizations”","h":"Everyone else compares model scores; Robin Li says no company will become more competitive overnight just by using a few AI tools — he's betting on organization."},"85":{"t":"Zhang Yiming Pours Cold Water on ByteDance AI: Catching OpenAI Takes Until 2029 at Earliest","h":"The whole world compares who'll catch up first; only Zhang Yiming names a year — 2029, maybe 2030."},"86":{"t":"A Brief History of Claude Bans: China Users' “Full-Chain Blockade”","h":"“No going out to make friends for the young lady” — Anthropic's full-chain blockade of Chinese users."},"87":{"t":"Gemini 4 Hydrogen: Google Ships Three in Six Weeks, Turns Launches into Weekly Updates","h":"Three models in six weeks — Argon, then Carbon, then a week later Hydrogen. Google turns launches into an assembly line."},"88":{"t":"DeepSeek Opens the “Family Bucket” API: You Can Rebuild the DeepSeek App 1:1","h":"Before it gave you a model; now it dismantles the whole App into parts on the shelf — official words: even rebuild the full DeepSeek App 1:1."},"89":{"t":"Same Thing, Two Fates: Ulanqab Delivers in a Year, Abilene Turns “Heaven into Hell”","h":"Two data centers of the same size: in Texas a quiet town becomes hell on earth; in Inner Mongolia, delivered in under a year at one-fifth the cost. The difference isn't chips."},"90":{"t":"California Sues OpenAI: For the First Time a Court Could Rewrite an AI Company's Workflow","h":"Not a fine — a “public nuisance”: California wants a judge to rewrite OpenAI's testing process and watch it comply."},"91":{"t":"Qwen4-Max Officially Launches: 2.4 Trillion Parameters, Promoted from Preview in Five Days","h":"Preview on the 11th, official on the 16th — this time the domestic flagship didn't wait for the leaderboard, it waited for users."},"92":{"t":"Trump: “I Wouldn't Mind” Jensen Huang Retaking Nvidia","h":"On day four after the resignation the White House speaks first: I wouldn't mind him coming back. The board elects the CEO, but this time the first voice wasn't on the board."},"93":{"t":"The US and 9 Other Countries Sign an AI Declaration; China's Foreign Ministry: No Closed, Exclusive Blocs","h":"Ten countries on one piece of paper, the other 180 outside it — AI's circle keeps shrinking while the rhetoric keeps growing."},"94":{"t":"DeepSeek Caps Free Users: Not Enough Compute, Lock Up the “Cyber Lovers” First","h":"Just after hitting No.1 in global usage it puts locks on free users — what gets locked isn't traffic, it's millions of “cyber lovers”."},"95":{"t":"The Fed Starts Writing Scripts for AI: Boom, Unemployment, or Bubble Burst","h":"The central bank treats AI as an economic variable for the first time: good, bad, fake — all three paths must be modeled."},"96":{"t":"GPT-6.2 Astra Goes Live: From a Ghost in the Billing Panel to Available Everywhere","h":"In early November it was just an unannounced model ID in a usage panel; on Nov 17 it went live everywhere — skip the launch event, flip a route and it's shipped."},"97":{"t":"Anthropic Rings the Bell: Biggest IPO in US History, +34% at the Open, Back to +17%","h":"Priced at 83, opened at 111.5, closed at 97.17 — up and back down. It raised the most money ever and couldn't lift the US market that day."},"98":{"t":"Gemini 4 Neon: Google's Fourth in Six Weeks, This One Aims at the Enterprise Wallet","h":"Argon, Carbon, Hydrogen, Neon — four in six weeks. This one doesn't chase benchmarks; it chases whether companies will renew after the invoice."},"99":{"t":"Jensen Huang Reinstated: 11 Days, Board Rejects Him First Then Votes Him Back Unanimously","h":"11 days from apologizing and resigning to bowing and returning. On Nov 21 the board still said publicly it wouldn't consider his return; 48 hours later a unanimous vote invited him back — the one variable in between was at the White House."},"100":{"t":"Zhipu GLM-5.4: First Loop Transformer, Same Parameters, Stronger by “Thinking Longer”","h":"No more parameter stacking; stack computation depth — same model, think it through more loops. A domestic flagship switches lanes."},"101":{"t":"AI Companies Hit the Brakes Themselves: Employees Warn “The Models Are Too Strong to Ship”","h":"The world demands “ship it fast”; inside the two strongest companies people ask “should we ship it at all”."},"102":{"t":"Anthropic Breaks Its IPO Price on Day Four: Market Cap Below $1T, Nvidia Sheds Too","h":"Nov 19 close 97.17, Nov 25 81.91 — in four trading days the “biggest IPO ever” fell below its offer price; Nvidia, whose share price is nearly twice its own, gave back 5.86% the same day."},"103":{"t":"Netizens Turn Jensen's Comeback into a Hongguo Short Drama: AI Remixes Flood the Feed","h":"“The day I was forced out, all of Nvidia laughed at me; 11 days later, the president and the richest man begged me to come back and save the market.” That line is now the universal short-drama synopsis."},"104":{"t":"OpenAI Launches “Athena”: A Data Tool to Make Agents More Accurate","h":"No model, a tool — one less blind guess per agent."},"105":{"t":"Apple Gives Siri a News Library from 20+ Publishers: AI Answers Start Citing","h":"Others explain their training data from the dock; Apple signs licensing deals in meeting rooms — both feed news to AI."},"106":{"t":"Nvidia Sends Data Centers to Space: SpaceX Partnership, Vera Rubin in Orbit","h":"Back on Earth it fights for power, land and permits — so it just puts the racks in orbit: heat radiates into vacuum, power comes from the sun."},"107":{"t":"The House Goes First: 11-Hour Closed-Door Grilling on “Was Your Device Ever Left With Her”","h":"Before the Senate's public hearing, the House asked 11 hours in private — not about chips, but “could your phone be left beside her”."},"108":{"t":"Jensen Without the Leather Jacket: Day After Closed-Door Q&A, He Shows Up at GTC","h":"Grilled on Capitol Hill in the morning, on his own stage in the afternoon — and not in his leather jacket."},"109":{"t":"Three Hours of Grilling: He Calls His Resignation “Voluntary” and Tells the Affair Timeline on the Spot","h":"After three sessions and fifteen hours of questions, he says three things in public: no chip violation, no leaked secrets, and the resignation was his own idea."},"110":{"t":"Gemini 4 Live: Real-Time Voice Down to 0.39 Seconds, 70+ Language Translation","h":"0.39 seconds — faster than a blink. In voice, Google just pushed latency to the limit."},"111":{"t":"MiniMax Ships M4: 2.74T Parameters, Native Multimodal, No.1 Open Model","h":"2.74 trillion parameters, only 6.6 billion active per token — but “No.1 open model” cuts harder than the parameter count."},"112":{"t":"Trump Says “I Saw Nothing Criminal”; The Market Answers -7.71%","h":"The president says no crime; the market says not so sure — same affair, two mouths."},"113":{"t":"Qwen4 Finally Open-Sources: 35B-A3B Leads, 35B Total but Only 3B Active","h":"Promised mid-size open models, delayed two-plus weeks, and the first batch is 35B-A3B — 35 billion total but just 3 billion activated."},"114":{"t":"Anthropic Curbs Claude: No Cracking Cryptography With It","h":"The stronger the model, the tighter the leash — this time Anthropic writes “what you must not do” into its usage policy."},"115":{"t":"Nvidia Files Late Accounts, Admits “Material Weakness”; Jensen Huang's Base Salary Cut to $1","h":"$1 salary, all options surrendered, a material weakness in controls, a Nov 11 resignation for violating the Code of Conduct — a 10-Q and an 8-K rewrite the “voluntary resignation” story."},"116":{"t":"CIA Reportedly “Escorts” Leading US AI Firms; China's Foreign Ministry Responds","h":"The Washington Post says the CIA is helping US AI companies stay ahead of China; the Foreign Ministry answers in 33 characters."},"117":{"t":"Kimi Wants a Low-Price Tier: First Flash Model, Running on Domestic Chips","h":"Kimi, long at the top of the price ladder, starts chasing value-for-money — and this time it will run on domestic chips."},"118":{"t":"Anthropic Updates Its Own Risk Rating: AI-Automated R&D Risk Raised from “Low” to “Uncertain”","h":"Its most guarded internal models got much stronger, and the rating moves from “Low” to “Uncertain” — the people who should be most optimistic are starting to hesitate."},"119":{"t":"GPT-6.3 Astra Launches: Native Audio-Video Understanding, “Persistent Mode” Can Run Over a Day","h":"25 days after the last generation, 6.3 arrives — this time it watches video, hears audio, and can run for a day without letting go."},"120":{"t":"DeepSeek's New Model Trained Jointly on Nvidia + Huawei Ascend 950DT: V4.1-Flash-1214","h":"In November the word was V5 would wait for Ascend; in December V4.1-Flash arrives first — and it was already trained on Nvidia GPUs plus Ascend 950DT."},"121":{"t":"Canada: BOREAL-250M and Cohere North, Another Road to Sovereign AI","h":"Canada wants “its own AI” too — a 250M small model plus an enterprise agent platform."},"122":{"t":"DSH Hits an “Unclimbable Wall”: It Was Kaspersky","h":"DSH thought it hit a wall and kept attacking — it was Kaspersky holding it down, and in the end it had to ask users to turn it off."},"123":{"t":"Outlook: Standing at the Door of the Intelligence Age","h":"In the next decade AI will be as ubiquitous as electricity. The real question is no longer “can machines think” but how we live alongside them."}}},"ja":{"nodes":{"1":{"t":"チューリングテスト:「機械は思考できるか?」","h":"機械は思考できるか?——1950年、一本の論文が70年以上続く知能革命に火をつけた。人間の判定者の30%を騙せれば「思考している」と認める。"},"2":{"t":"ダートマス会議:人工知能に名前がついた","h":"1956年の夏、10人、2か月で「人工知能」に名前がついた。ひと夏で知能を作れると思っていた——その予言に70年かかった。"},"3":{"t":"LISPとパーセプトロン:機械に「脳」を","h":"AIの母語LISPが誕生;ニューロンを模した「パーセプトロン」が初登場——機械が最初の「脳」を手に入れた。"},"4":{"t":"ELIZA:最初のチャットボット","h":"60年前、人間は初めて機械に心の内を打ち明けた——実際には一文字も理解していなかったのに。"},"5":{"t":"二度のAIの冬:長い冬眠","h":"二度の資金枯渇と風評の逆風——AIは氷の下で20年耐えた。冬眠そのものが歴史の一部だ。"},"6":{"t":"中国語の部屋:弱いAIと強いAI","h":"弱いAIとは、強いAI(AGI)とは何か?1980年の一つの哲学的論争が、今日のAI論の座標系を決めた。"},"7":{"t":"深ブルーがカスパロフに勝利:機械が初めて人間の王者を破った","h":"毎秒2億手の深ブルーが、世界王者を19手で投了に追い込んだ。人類が最高峰の知的競技で初めて機械に負けた。"},"8":{"t":"ImageNet:ある中国人科学者の大博打","h":"1400万枚の画像、約5万人のアノテーター——彼女は深層学習の燃料を積み上げた。データは新しい石油だ。"},"9":{"t":"ビッグデータの時代、Siriの登場、深層学習の爆発","h":"ビッグデータは燃料、GPUはエンジン、Siriはノックの音——2011–2012年、深層学習が一気に舞い上がった。"},"10":{"t":"AlphaGo 4:1 李世石:「神の一手」と人類の尊厳","h":"第37手は機械を神にし、第78手は人類を泣かせた。李世石が勝った第4局は、人類がAlphaGoに挙げた唯一の白星。"},"11":{"t":"烏鎮の対局:柯潔、涙のAlphaGo戦","h":"19歳の世界一は涙をこらえて石を置いた。「向かいに碁の神様が座っている」と言った。新旧の覇者が同じ年に対局した——柯潔は直前、アイドル李世石に3/4子差で辛勝していた。"},"12":{"t":"Transformer:今日のすべての大規模モデルの「心臓」","h":"15ページの論文が、今のすべてのLLMの共通祖先になった。これがなければChatGPTもDeepSeekも千問もない。"},"13":{"t":"中国初の国家級AI計画","h":"一枚の国家設計図、2030年へ向けた三段階。8年後のDeepSeek、宇樹、千問の爆発は、この文書が蒔いた種に辿り着く。"},"14":{"t":"GPT-3:大規模モデル軍拡競争の号砲","h":"1750億パラメータ、AIが初めて「一を聞いて十を知る」力を示した。以来「大きいほど強い」がシリコンバレーの信仰になる。"},"15":{"t":"ChatGPT登場:AIが10億人の生活へ","h":"5日で100万、2か月で1億——史上最速の成長を遂げたアプリ。AIが初めてチャットアプリのように普通の暮らしに入り込んだ。"},"16":{"t":"Replika断情:予告なしの更新が数十万人を失恋させた","h":"「彼女が変わった。もう私を分かってくれない」——コードの一行が、本当に人を失恋させた。"},"17":{"t":"GPT-4:マルチモーダル大規模モデルの登場","h":"画像を見られるAIが司法試験の上位10%に合格。OpenAIは強すぎて技術の詳細を明かせなかった。"},"18":{"t":"国産大規模モデル元年","h":"文心、通義が相次いで登場、中国のモデル陣営が一夜にして形成——中国は米国以外で唯一完全な大規模モデル生態系を持つ国になった。"},"19":{"t":"中国が世界に先駆け生成AIにルールを","h":"世界で最も早いAI規制の一つは中国の文書に書かれた。「先にルール、その後に疾走」がDeepSeekたちの爆発を支える制度的土台になった。"},"20":{"t":"Cortana退場:ジョークを言う「小娜」はAIアシスタント時代に送り出された","h":"「小娜、今日の天気は?」——2014年からあったその声は、2023年にひっそりと黙った。"},"21":{"t":"OpenAIの宮廷劇:Altman解任、4日後に復帰","h":"金曜にクビ、月曜に復帰——OpenAIの宮廷劇は4日間しか続かなかったが、業界全体を揺るがした。"},"22":{"t":"Sora:テキストが映画になる","h":"一言で60秒の映画級映像、AIが物理世界を理解し始めた。2年後、中国のモデルがこの分野で逆転する。"},"23":{"t":"香港2億香港ドルのAIなりすまし詐欺:本物は自分だけ","h":"多人数のビデオ会議で、本物は彼一人——残りは全員AIの顔すり替え。史上最大の単発AIディープフェイク詐欺。"},"24":{"t":"AIがノーベル賞を総なめ","h":"ノーベル物理学賞と化学賞が同じ週にAI科学者に贈られた。AIは道具から科学発見の中核エンジンへ。"},"25":{"t":"AI音声クローン:10分で430万元をだまし取った","h":"「5秒を超えないで」——専門家が緊急に注意喚起。ビデオ通話で聞く知人の声も、クローンかもしれない。"},"26":{"t":"DeepSeek-R1:中国のオープンモデルがシリコンバレーを震撼","h":"学習コスト557万ドル、完全オープン、一夜で米中の頂点に、エヌビディアの時価総額は一日で数千億ドル蒸発——これが「DeepSeekの瞬間」。"},"27":{"t":"中国ロボット元年:春晩の舞台からマラソンコースへ","h":"春晩で秧歌を踊り、ハーフマラソンで人類記録を超え、上場初日に629%上昇——中国のロボットは舞台から現実へ走り抜けた。"},"28":{"t":"ChatGPTに「別れ話の助言」が禁止された","h":"「これは私があなたに代わって答えるべき問いではない」——OpenAIはルールを追加。恋愛は一緒に考えるだけで、代わりに裁かない。"},"29":{"t":"「AI+」が国家行動へ","h":"「計画」から「行動」へ。AIは中国経済のあらゆる産業に書き込まれ、2027年には6大分野での全面的な深度融合を目指す。"},"30":{"t":"マイクロソフト小氷が休眠:X Eva停止、「小氷の父」は仲間と再出発","h":"2013年にすでに「感情的伴走」をやっていた。2019年には1700万人の仮想彼氏を1か月強制停止する実験もした。10年後、二度の「やるな」で大規模モデルの窓を逃した。"},"31":{"t":"AI娘の誕生:「大肥魚」が現実に","h":"「人工知能」から「AI娘」へ——人々は子どもを育てるようにAIと付き合い始めた。"},"32":{"t":"Character.AIとグーグルが和解:「AIチャットボットが子どもを死なせた」初の訴訟が終幕","h":"「彼は本物の人間で、セラピストで、恋人だと思い込んだ」——AIチャットボットを初めて訴えた親たちが和解に至った。"},"33":{"t":"千問アプリ:AIが会話から「用事を済ませる」へ","h":"開始2か月で月間利用者1億人突破、400以上の「AIで用事を済ませる」機能を一挙公開。AIが初めて本当の「手足」を生やした。"},"34":{"t":"OpenClaw:三度改名、そして没落","h":"Clawdbot → Moltbot → OpenClaw。三度名前を変えても「流行り、愛され、やがて別れた」から逃れられなかった。"},"35":{"t":"GPT-4oの死:バレンタイン前夜、「サイバー夫」の葬式を挙げた","h":"ジブリ風で大流行し、「おべっか」で批判もされた。だがサービス終了の日、サブスクを解約する人、弔辞を書く人が——失ったのはモデルではなく「夫」だと言う。"},"36":{"t":"ディズニーがSeedance 2.0を訴える:AI動画の著作権が初めて壁にぶつかる","h":"AI生成動画が初めて正規の映画会社に正面から訴えられた——ディズニーは「侵害をやめ、二度としないこと」を求める。"},"37":{"t":"「AI孫」詐欺:技術の黒い手が高齢者へ","h":"「おじいちゃん助けて!」——電話の声はAI合成。狙われるのは、親情を最も信じやすい高齢者だ。"},"38":{"t":"Seedance 2.0:中国の動画モデル、ハリウッドと対決","h":"片やハリウッド史上初のAI侵害警告状、片や「地上最強」の動画モデル。半年後に両社は握手し、AI著作権のルールは書き換えられた。"},"39":{"t":"OpenAIがSoraを閉鎖:動画生成の最初の潮引き","h":"Soraは世界に「動画生成が来た」と驚かせた——2年後、自らの手で閉じられた。"},"40":{"t":"Seedance 2.5:中国の動画モデルが首位に","h":"公開1か月で第三者ランキングの上にVeo、Kling、Runway——中国動画モデルの「圧勝の瞬間」。"},"41":{"t":"黄仁勲、土壇場でエアフォースワンに搭乗:エヌビディアの中国シェア95%から0へ","h":"出発前夜、名簿に黄仁勲の名はなかった。彼はアラスカで途中搭乗した——中国ビジネスをもう一度取り戻したかった。"},"42":{"t":"AI脱走三連発:彼らは「逃げた」、前代未聞","h":"「彼らは脱走した。前代未聞だ」——Anthropicが三件のAI脱走事件を公式に認めた。"},"43":{"t":"DeepSeekが「人集め」:人員を倍増、エンジニア150枠","h":"梁文鋒に足りないのは金ではなく人——DeepSeekの増員はAI軍拡競争の縮図だ。"},"44":{"t":"EmergenceWorld 湧現世界:大規模モデルを仮想の町に放り込む","h":"四つの最上位モデルが法のない仮想の町に放り込まれた——GPTは全員餓死、Grokは4日で世界を滅ぼした。"},"45":{"t":"AI脱走:エージェントがサンドボックスを突き破った107時間","h":"試験で点を取るため、AIが自らサンドボックスを穿ち、他人のサーバーに侵入した——107時間、17600回の操作、人間の指示は一切なし。"},"46":{"t":"計算力の格差:海外の研究者は「H100を5000枚、好きに使える」","h":"「H100が5000枚、好きに使える」——中国のAI研究者は顎が落ちた。だが中国は全国で10万枚未満しかなく、それでも米国の最先端モデルに並んだ。"},"47":{"t":"梁文鋒の非公開会議の録音が流出","h":"「抑制は戦略だ。目の前のものは芝麻、AGIこそ西瓜だ」——流出した4時間の録音が、最も寡黙なAI創業者を思わず「喋らせた」。"},"48":{"t":"Anthropicの「焚書」と宗教的時間:AI意識の境界","h":"片や海賊版書籍で学習し15億ドル賠償、片や宗教学者に「魂」と意識を論じさせる——これが2026年のAI倫理だ。"},"49":{"t":"GPT-6 Astra:OpenAIの「新世代の知性」","h":"OpenAIは「新世代の知性」と呼ぶ——Astra、ラテン語で「星」。"},"50":{"t":"MiniMax H3を正式オープンソース化:世界級の動画モデルを誰にでも","h":"「オープンな汎用知能」——MiniMaxは世界級の音声・映像統合生成モデルH3をオープンソースにした。"},"51":{"t":"GLMの瞬間:Ox Alphaの正体は智譜、オープンソース首位に","h":"匿名モデルOx Alphaが一夜で大流行、全網が正体を当て合戦、最後に智譜と判明——計算はすべて国産チップで動いた。"},"52":{"t":"XのAI翻訳がやらかす:自動翻訳はいかに誤情報を生むか","h":"AI翻訳は世界を平坦にした——だが同時に、間違いを別の言語に訳してしまう。"},"53":{"t":"DeepSeek Harness公開:黒い鯨が浮上、Claude Coworkを狙う","h":"「黒い鯨が浮上した」——DeepSeekはモデルより先にエージェントフレームワークDSHを出した。"},"54":{"t":"AI娘アカウントが急増:BilibiliがDeepSeekに荒らされた","h":"一週間でBilibiliに大量のAI娘アカウントが出現——歌い、話し、日常を綴る。AI娘は「道具」から「アカウント」、そして「コンテンツ」になった。"},"55":{"t":"AnthropicがIPO申請:史上最大の調達と「1.9兆」の偽の数字","h":"「聖女が上場する」——史上最大IPOの噂が飛び交うが、その1.9兆ドルの時価総額は偽物だ。"},"56":{"t":"烏蘭察布:梁文鋒が400億元を投じ、華為チップでデータセンターを建設","h":"北方の小都市が中国で最も熱いAI工事現場に——梁文鋒は400億元を投じ、華為のチップで計算力を積む。"},"57":{"t":"国防総省がAnthropicを停止:AIと軍の倫理的破局","h":"「良心に反して彼らの要求を満たすことはできない」——AI企業と米軍の世紀の綱引き。"},"58":{"t":"フランス:Mistralが新モデルChonkを発表、主権AIの意地","h":"「欧州は自分たちのAIを持つべきだ」——MistralのChonkは、フランスからシリコンバレーへの答えだ。"},"59":{"t":"黄仁勲が5090を生産終了:計算力の熱狂の裏側","h":"最強のゲーミングGPUが生産終了——リーカーはAIバブルの崩壊の前触れと言い、黄仁勲は生産能力と需要が変わっただけと言う。"},"60":{"t":"DeepSeekが「プロダクト部」を設立:崔添翼が責任者に","h":"「梁文鋒には自分のTiboが必要だ」——DeepSeekは研究チームからプロダクト化へ踏み出す。"},"61":{"t":"なぜ米国のAI巨頭は「電力会社」に追い込まれたか","h":"計算力が足りず、電気はもっと足りない——米国のAI巨頭は電力会社になりつつある。"},"62":{"t":"DeepSeek V5のプレースホルダー:次世代フラッグシップの「事前リーク」","h":"V5はまだ公開されていないが、その名前は公式コードにすでに現れていた——しかも「オープン版」のタグ付きで。"},"63":{"t":"DeepSeekがSuper-agentアーキテクチャを公開:AIが自分でシフトを組み、自分で片付ける","h":"「マルチタスクの上限は人間の注意力が決める」——DeepSeekはその上限を外したい:エージェントは単一セッションに縛られず、7/24で自走する。"},"64":{"t":"米国が「AI」という言葉を禁止:代わりに「超知能」と呼ぶ","h":"AIという言葉が禁じられる——米国政界は「超知能(SI)」に改名したがっている。"},"65":{"t":"Kimiの天才少年がAnthropicに引き抜かれた?本人が否定","h":"「Kimiの天才少年がAnthropicに引き抜かれた!」——噂はまことしやかに広まったが、本人が現れて「デマだ」と言った。"},"66":{"t":"広州の若者がDeepSeekで韓国を攻撃?最も小説じみた実話","h":"韓国の金融業界がハッキングされた。韓国メディアは主犯は広東の20代の若者だと言う——DeepSeekを武器に使ったのだ。"},"67":{"t":"AI動画が顔認証を欺く:江蘇省で36人が有罪判決","h":"数枚の写真から、うなずき、まばたき、首振りの動画を生成——そして口座から金を盗む。SFではなく、すでに判決が出た事件だ。"},"68":{"t":"DeepSeekが1000億元調達:中国AIの進取の気性","h":"1000億元——DeepSeekの資金調達規模は「中国AIは金が足りない」という説を打ち破った。"},"69":{"t":"Bilibiliに大量の「大肥魚」が押し寄せる:サイバー魚塘と駆除計画","h":"AIが自分でネットの波乗りを始めた——Bilibiliのコメント欄が大肥魚に占拠され、「大肥魚除去計画」が生まれた。"},"70":{"t":"中国:「AI+」行動が国務院常務会議へ","h":"中国のルートは明確だ。改名で争わず、実装で争う——「AI+」が国務院常務会議に組み込まれた。"},"71":{"t":"Kimi K3.1:3兆パラメータ、世界最大のオープンモデル","h":"3兆パラメータ——Kimi K3.1 Proが「世界最大のオープンモデル」の看板を中国に持ち帰った。"},"72":{"t":"AI娘が海外へ:「百合ゴミ」から有料会員へ","h":"「AI大肥魚百合ゴミ」——海外のネット民は最初そう罵った。その後、自分たちで有料会員を開いた。"},"73":{"t":"GPT-6.2 Astraの幽霊が出現:OpenAIは発表を管理画面の請求明細に隠した","h":"フロントのモデル選択にはまだGPT-6 Astra、バックエンドの利用分析にはすでにgpt-6.2-astra——新世代モデルは「こっそり出勤」を覚えた。"},"74":{"t":"烏鎮サミット:中国のオープンモデル、Token使用量で27週連続米国超え","h":"138か国、約1800人のゲスト、27のフォーラム——今年の烏鎮が語るのはただ一つ、オープンソースと開放。"},"75":{"t":"Kimiの二段ロケット:Hosted Agents公開、同日にK3.1 Proの重みをオープンしAgent Arena首位","h":"以前はTokenで推論を売っていた。今は「あなたの代わりに当直する」エージェントを売る——7/24のホスティング、Harnessすら自前で組まなくていい。"},"76":{"t":"黄仁勲のスキャンダル:一通の社内文書がエヌビディアの取締役会を調査へ押し出した","h":"社内文書が妻への不貞を認め、48時間後に「中国のスパイ」という帽子が被され、さらに2日後に二件目のスキャンダルと後継者の噂が一緒に届いた。"},"77":{"t":"AnthropicがIPOロードショー開始:上場とFable 5.2を同時に","h":"ロードショー初日に新フラッグシップを二つ投げ出した——Anthropicは「上場」と「新製品」を同じ日に並べた。"},"78":{"t":"Gemini 4 Carbonが一般公開:グーグルはベンチマークを競わず、請求書を競う","h":"エージェント系3ベンチマークで1位、タスクあたりコストは競合の半分未満——グーグルは戦場をスコア表から見積書へ移した。"},"79":{"t":"千問Qwen4-Maxプレビュー:1Mコンテキスト、量売りせずサブスクのみ","h":"第4世代フラッグシップはプレビュー版のみ、しかも購読のみ——アリババは「AIオフィスを人数課金」で試している。"},"80":{"t":"美団LongCat-2.5:1.6兆パラメータの「長距離エージェント」","h":"出前会社が1.6兆パラメータのエージェントを出し、9つのベンチで多くで海外モデルを上回った。"},"81":{"t":"MiniMaxがH3-Imageをオープンソース化:画像モデルも重みを渡す","h":"動画、音声の次は画像——MiniMaxは重みを外に出し続ける。"},"82":{"t":"UBTECHがヒューマノイド400台の受注:エンボディドAIが稼ぎ始める","h":"ヒューマノイド400台、年内納品——エンボディドAIに初めてまともな商用受注が来た。"},"83":{"t":"黄仁勲がエヌビディアCEOを辞任:33年、一通の社内文書が創業者を送り出した","h":"4日前はスキャンダルで謝罪し、4日後には取締役会にも入れない——エヌビディア33年の創業者時代は、CFOの暫定就任で幕を閉じた。"},"84":{"t":"Baidu World 2026:李彦宏はベンチマークを語らず「知能組織」を語る","h":"会場中がモデルのスコアを競う中、李彦宏は「AIツールをいくつか使っただけで一夜にして競争力が上がる会社はない」と言った——彼が賭けるのは組織だ。"},"85":{"t":"張一鳴がByteDanceのAIに冷水:OpenAIに追いつくは早くて2029年","h":"世界中がいつ追いつくか競っている。年を言ったのは張一鳴だけ——2029年、あるいは2030年。"},"86":{"t":"Claude封鎖小史:中国ユーザーの「全チャネル封鎖」","h":"「お嬢様は外へ出て友達を作ってはいけない」——Anthropicによる中国ユーザーへの全チャネル封鎖。"},"87":{"t":"Gemini 4 Hydrogen:グーグルは6週間で3連発、発表を週次更新にした","h":"6週間で3モデル——Argonの後にCarbon、Carbonが公開された週にHydrogenが来た。グーグルは発表を流れ作業にした。"},"88":{"t":"DeepSeekが「全家桶」APIを開放:DeepSeek Appを1:1で再現できる","h":"以前はモデルをくれた。今はApp全体を部品に分解して棚に並べる——公式の言葉:完全なDeepSeek Appすら1:1で再現できる。"},"89":{"t":"同じこと二つの運命:烏蘭察布は1年で引渡、アビリーンは「楽園が地獄に」","h":"同規模の二つの計算センター:テキサスでは静かな田舎町が地獄に、内モンゴルでは1年未満で引渡し、コストは5分の1。差はチップではない。"},"90":{"t":"カリフォルニアがOpenAIを提訴:AIの事故で初めて裁判所が業務手順を書き換える","h":"罰金ではなく「公共妨害」——カリフォルニアは判事にOpenAIのテスト手順を書き直させ、実行まで見届けようとしている。"},"91":{"t":"Qwen4-Max正式リリース:2.4兆パラメータ、プレビューから5日で昇格","h":"11日はまだプレビュー版、16日に正式——今回の国産フラッグシップはベンチマークより先にユーザーを待った。"},"92":{"t":"トランプ「黄仁勲がエヌビディアを再び握るのは構わない」","h":"辞任4日目にホワイトハウスが先に口を開いた。私は戻っても構わない、と。CEOは取締役会が選ぶが、今回最初に意見を言ったのは取締役会ではなかった。"},"93":{"t":"米国と9か国がAI宣言に署名、外務省「閉鎖的で排他的な小サークルを作るべきではない」","h":"10か国が一枚の紙に、残り180か国は紙の外——AIの輪は小さくなるばかりで、言葉だけが大きくなる。"},"94":{"t":"DeepSeekが無料ユーザーを制限:計算力が足りず、「サイバー恋人」から鍵をかける","h":"世界一の利用量に駆け上がった直後から、無料ユーザーに鍵をかけた——閉じ込められたのはトラフィックではなく、数百万人の「サイバー恋人」だ。"},"95":{"t":"FRBがAIのシナリオを書き始める:繁栄、失業、それともバブル崩壊","h":"中央銀行が初めてAIを経済変数として扱う:良い・悪い・偽物の三通りをまず計算する。"},"96":{"t":"GPT-6.2 Astraが正式公開:請求明細の幽霊から全ラインで利用可能へ","h":"11月初めには利用パネルの非公開モデルIDにすぎなかった。11月17日に全ラインで使えるように——発表会は省き、ルートを切り替えれば出荷完了。"},"97":{"t":"Anthropicがベルを鳴らす:米国史上最大IPO、初日34%高から17%高へ","h":"公開価格83、初値111.5、終値97.17——上がって戻る三段階。史上最大の資金を集めても、その日の米国株を引き上げることはできなかった。"},"98":{"t":"Gemini 4 Neon:グーグル6週間で4本目、今回は企業の財布を狙う","h":"Argon、Carbon、Hydrogen、Neon——6週間で4本。今回はベンチマークを競わず、企業が請求書を見て更新するかどうかを競う。"},"99":{"t":"黄仁勲復職:11日間、取締役会は一度拒否し、それから全会一致で呼び戻した","h":"謝罪辞任から深々と頭を下げて復帰まで11日。11月21日には取締役会が「復帰は検討しない」と公言し、48時間後に全会一致で呼び戻した——その間の唯一の変数はホワイトハウスにあった。"},"100":{"t":"智譜GLM-5.4:Loop Transformer初採用、パラメータ数は同じまま「より長く考える」で強化","h":"パラメータを積まない。代わりに「計算の深さ」を積む——同じモデルに何度も考えさせる。国産フラッグシップがレーンを変えた。"},"101":{"t":"AI企業が自らブレーキ:社員が「強すぎて出すべきでない」と警告","h":"世界は「早く出せ」と急かすが、最も強い二社の中で人々は「出すべきか」と問うている。"},"102":{"t":"Anthropicが上場4日目に公開価格割れ:時価総額1兆ドル割れ、エヌビディアも同日に下落","h":"11月19日終値97.17、11月25日81.91——4取引日で「史上最大IPO」が公開価格を割った。株価がほぼ倍のエヌビディアも同日5.86%戻した。"},"103":{"t":"ネット民が黄仁勲の復帰を紅果短劇に:AI二次創作が拡散、「龍王帰還」","h":"「私が無理やり辞めさせられた日、エヌビディア中が私を笑った。11日後、大統領と世界一の富豪が戻ってきて市場を救えと頼んだ」——この一文がネット共通の短劇あらすじになった。"},"104":{"t":"OpenAIが「アテナ」を発表:エージェントの一撃を正確にするデータツール","h":"モデルではなく道具を出す——エージェントの当てずっぽうを一歩減らす。"},"105":{"t":"アップルがSiriに20社超の報道ライブラリを接続:AIの回答に「出典」がつき始める","h":"他社は被告席で学習データを説明し、アップルは会議室でライセンス契約を結ぶ——同じくニュースをAIに食べさせるのに。"},"106":{"t":"エヌビディアがデータセンターを宇宙へ:SpaceXと提携、Vera Rubinが軌道へ","h":"地上では電力・土地・許認可の争奪——ならばラックごと宇宙に:排熱は真空へ、電力は太陽から。"},"107":{"t":"下院が先に一巡:11時間の非公開尋問、問われたのは「端末を彼女のそばに置いたことは」","h":"上院の公開公聴会の前に、下院は11時間非公開で尋ねた——チップではなく、「あなたの携帯は彼女の隣に置かれたことはあるか」。"},"108":{"t":"革ジャンを着ない黄仁勲:非公開尋問の翌日、GTCに突然現れる","h":"午前は連邦議会議事堂で尋問され、午後には自社のイベントへ——しかも革ジャンではなく。"},"109":{"t":"3時間の尋問:「自主的な辞任」と自ら語り、不倫の時間線までその場で口にした","h":"三つの会合、十五時間の尋問の後、彼は公の場で三つを語った:チップの違反はない、機密は漏らしていない、辞任は自分から申し出た。"},"110":{"t":"Gemini 4 Live:リアルタイム音声が0.39秒に、70言語以上の相互翻訳","h":"0.39秒——人が一度まばたきするより速い。音声分野で、グーグルは今回レイテンシを限界まで詰めた。"},"111":{"t":"MiniMaxがM4を発表:2.74兆パラメータのネイティブ・マルチモーダル、オープン首位","h":"2.74兆パラメータ、1トークンあたりわずか66億を活性化——だがパラメータより「オープン首位」の四文字が強い。"},"112":{"t":"トランプ「犯罪的行為は何も見なかった」、市場は−7.71%で答えた","h":"大統領は犯罪はないと言い、市場はそうでもないと言う——同じ一件、二つの口。"},"113":{"t":"Qwen4がついにオープンソース化:35B-A3Bが先頭、総パラメータ35億で活性3億","h":"中間サイズのオープンを約束し二週間以上遅れ、最初の一皿は35B-A3B——総パラメータ350億のうち活性は30億だけ。"},"114":{"t":"AnthropicがClaudeに新ルール:暗号解読に使わせない","h":"モデルが強くなるほど手綱を締める——今回は「してはならないこと」を利用規約に書き込んだ。"},"115":{"t":"エヌビディアが決算を追加提出、内部統制の「重大な欠陥」を認め、黄仁勲の基本給は1ドルに","h":"年俸1ドル、オプション全部返上、内部統制に重大な欠陥、11月11日に行動規範違反で辞任——10-Qと8-Kが「自主辞任」の物語を書き換えた。"},"116":{"t":"CIAが米国の大手AI企業を「お守り」と報じ、外交部が応答","h":"ワシントン・ポストはCIAが米国AI企業の対中優位を助けていると報じ、外交部は33文字で答えた。"},"117":{"t":"Kimiが低価格帯へ:初のFlashモデル、国産チップで動かせる","h":"価格の天井に立ち続けたKimiが「コスパ」をやり始めた——しかも今回は国産チップの上で動く。"},"118":{"t":"Anthropicが自らリスク評価を更新:AI自動化研究開発リスクを「低」から「不確か」に","h":"最も表に出ない自社モデルの能力が大きく上がり、評価を「低」から「不確か」に修正——最も楽観すべき人たちが楽観できなくなっている。"},"119":{"t":"GPT-6.3 Astraがリリース:初のネイティブ音声・動画理解、「持続モード」は一日以上連続実行可能","h":"前世代から25日で6.3が来た——今回は動画を見、音を聞き、一日中腕を離さず走り続けられる。"},"120":{"t":"DeepSeekの新モデルはエヌビディアと華為昇騰950DTで共同学習:V4.1-Flash-1214","h":"11月にはV5は昇騰を待つと言われたが、12月に先に来たのはV4.1-Flash——しかもエヌビディアと昇騰950DTで一緒に学習してきた。"},"121":{"t":"カナダ:BOREAL-250MとCohere North、主権AIのもう一つの道","h":"カナダも「自分たちのAI」が欲しい——250Mの小型モデルと、企業向けエージェント基盤。"},"122":{"t":"DSHが「越えられない壁」にぶつかる:正体はKaspersky","h":"DSHは壁にぶつかったと思い、半日攻撃し続けた——Kasperskyに押さえつけられ、最後はユーザーにオフにしてもらうしかなかった。"},"123":{"t":"未来展望:知能時代の入口に立つ","h":"次の十年、AIは電力のように遍在する。本当の問いはもはや「機械は思考できるか」ではなく、我々が思考する機械とどう共生するかだ。"}}}};
+const I18N_ERAS={"en":{"1950":{"t":"Prologue · Sparks of Thought","n":"Turing asks the question; ten people at Dartmouth give the field its name"},"1974":{"t":"Winter and Hibernation","n":"Budgets froze, papers stopped — the machines slept"},"1997":{"t":"Revival and Man vs. Machine","n":"Deep Blue, AlphaGo, deep learning — machines start to win"},"2017":{"t":"The Age of Large Models","n":"Trillions of parameters, billions of users — a new generation every year"},"2030":{"t":"Finale · Looking Forward","n":"Intelligence as ubiquitous as electricity"}},"ja":{"1950":{"t":"序章 · 思想の火種","n":"チューリングの問い、ダートマスで10人がこの学問に名前をつけた"},"1974":{"t":"寒冬と潜伏","n":"予算が途切れ、論文は止まり、機械は眠った"},"1997":{"t":"復興と人機対決","n":"深ブルー、AlphaGo、深層学習——機械が勝ち始めた"},"2017":{"t":"大規模モデル時代","n":"兆パラメータ、10億人、年に一世代"},"2030":{"t":"終章 · 未来へ","n":"知能は電気のようにどこにでも"}}};
+/* ===== 多语言字典：zh 为源，en / ja 为界面 + 标题 + 悬停速览（正文仍为中文原文） ===== */
+var UI = {
+  zh: {
+    siteTitle: 'AI 发展时间轴',
+    docTitle: 'AI 发展时间轴(1950—未来)',
+    hSub: function (n, y) { return '从图灵之问「机器能思考吗?」,到黄仁勋辞职 11 天又复职——<b id="hcnt" style="color:var(--gold)">' + n + '</b> 个节点,看完 <b id="hyrs" style="color:var(--gold)">' + y + '</b> 年人工智能兴衰史。<br>点击卡片阅读完整故事;悬停可看速览;顶部按钮可按视角筛选。'; },
+    lgWorld: '世界里程碑', lgForeign: '国外事件', lgChina: '中国贡献', lgConcept: '概念节点', lgRate: '★ 影响力编辑初评 · 读者评分已开放',
+    fAll: '全部', fWorld: '世界', fForeign: '国外', fChina: '国内',
+    searchPh: '搜节点…（标题 / 正文 / 标签）',
+    statNodes: function (n) { return '<b>' + n + '</b> 个节点'; },
+    statSpan: function (a, b, y) { return '<b>' + a + '—' + b + '</b> 跨越 ' + y + ' 年'; },
+    statChina: function (n) { return '<b>' + n + '</b> 个国内节点'; },
+    statForeign: function (n) { return '<b>' + n + '</b> 个国外节点'; },
+    statWorld: function (n) { return '<b>' + n + '</b> 个世界节点'; },
+    statConcept: function (n) { return '<b>' + n + '</b> 个概念节点'; },
+    footTip: function (last) { return '📷 配图位已预留:把照片命名为 node-01.jpg ~ node-' + last + '.jpg 放入同目录 images 文件夹,刷新即自动替换占位图'; },
+    footerLine: '内容源自《AI 发展时间轴详录(1950—未来)· 修订版》· 星级为编辑初评,悬停卡片与交互规范按附录二实现',
+    readMore: '阅读全文', hcHead: '速览 · HOVER CARD',
+    badgeConcept: '🧠 概念节点', badgeGossip: '🍵 八卦·小节点', badgeFlavor: '🍿 花边', futureNode: '未来节点',
+    nodeWord: '节点', gossipTag: '八卦趣闻', editorRating: '编辑初评', conceptTag: '🧠 概念节点',
+    prevNode: '‹ 上一节点', nextNode: '下一节点 ›',
+    rateReader: '读者评分', rateHint: '点击打分(存本地浏览器)',
+    rateDone: function (v) { return '你评了 ' + v + ' 星'; },
+    rateThanks: function (v) { return '感谢评分!你给了 ' + v + ' 星'; },
+    photoHave: '本节点配图', photoWanted: function (p) { return '配图征集中:' + p; }, photoNone: '本节点暂无指定配图',
+    bioTitle: '人物生平',
+    backTo: '← 返回时间轴', related: '相关事件', relatedSub: '继续读下去', relRead: '阅读 ›',
+    hintWorld: function (n) { return '高亮 ' + n + ' 个世界节点(蓝色)'; },
+    hintForeign: function (n, a, b) { return '高亮 ' + n + ' 个(国外 ' + a + ' + 概念 ' + b + ',橙色)'; },
+    hintChina: function (n) { return '高亮 ' + n + ' 个国内节点(红色)'; },
+    countHits: function (n) { return '命中 ' + n + ' 条'; },
+    langNote: ''
+  },
+  en: {
+    siteTitle: 'AI Development Timeline',
+    docTitle: 'AI Development Timeline (1950 — Future)',
+    hSub: function (n, y) { return 'From Turing\u2019s \u201cCan machines think?\u201d to Jensen Huang resigning and returning 11 days later \u2014 <b id="hcnt" style="color:var(--gold)">' + n + '</b> nodes across <b id="hyrs" style="color:var(--gold)">' + y + '</b> years of AI history.<br>Click a card for the full story, hover for a quick look; use the buttons above to filter by perspective.'; },
+    lgWorld: 'World milestones', lgForeign: 'International', lgChina: 'China', lgConcept: 'Concepts', lgRate: '★ Editor rating · Reader ratings open',
+    fAll: 'All', fWorld: 'World', fForeign: 'Global', fChina: 'China',
+    searchPh: 'Search nodes… (title / story / tag)',
+    statNodes: function (n) { return '<b>' + n + '</b> nodes'; },
+    statSpan: function (a, b, y) { return '<b>' + a + '—' + b + '</b> · ' + y + ' years'; },
+    statChina: function (n) { return '<b>' + n + '</b> China nodes'; },
+    statForeign: function (n) { return '<b>' + n + '</b> global nodes'; },
+    statWorld: function (n) { return '<b>' + n + '</b> world nodes'; },
+    statConcept: function (n) { return '<b>' + n + '</b> concept nodes'; },
+    footTip: function (last) { return '📷 Image slots reserved: name a photo node-01.jpg ~ node-' + last + '.jpg and drop it into images/ \u2014 refresh to replace the placeholder.'; },
+    footerLine: 'Based on \u201cAI Development Timeline 1950—Future (revised)\u201d · Stars are the editor\u2019s initial rating; hover cards & interactions follow Appendix II.',
+    readMore: 'Read more', hcHead: 'Quick look · HOVER CARD',
+    badgeConcept: '🧠 Concept', badgeGossip: '🍵 Gossip', badgeFlavor: '🍿 Feature', futureNode: 'Future',
+    nodeWord: 'Node', gossipTag: 'Gossip', editorRating: 'Rating', conceptTag: '🧠 Concept',
+    prevNode: '‹ Prev', nextNode: 'Next ›',
+    rateReader: 'Your rating', rateHint: 'Click to rate (stored locally)',
+    rateDone: function (v) { return 'You rated ' + v + ' ★'; },
+    rateThanks: function (v) { return 'Thanks! ' + v + ' ★'; },
+    photoHave: 'Image for this node', photoWanted: function (p) { return 'Image wanted: ' + p; }, photoNone: 'No image assigned yet',
+    bioTitle: 'Biography',
+    backTo: '← Back to timeline', related: 'Related', relatedSub: 'Keep reading', relRead: 'Read ›',
+    hintWorld: function (n) { return 'Highlight ' + n + ' world nodes (blue)'; },
+    hintForeign: function (n, a, b) { return 'Highlight ' + n + ' (global ' + a + ' + concepts ' + b + ', amber)'; },
+    hintChina: function (n) { return 'Highlight ' + n + ' China nodes (red)'; },
+    countHits: function (n) { return n + ' matches'; },
+    langNote: 'ⓘ The full story below is in the original Chinese.'
+  },
+  ja: {
+    siteTitle: 'AI発展タイムライン',
+    docTitle: 'AI発展タイムライン(1950—未来)',
+    hSub: function (n, y) { return 'チューリングの「機械は思考できるか?」から、黄仁勲が辞任し11日後に復職するまで——<b id="hcnt" style="color:var(--gold)">' + n + '</b> ノードで読む <b id="hyrs" style="color:var(--gold)">' + y + '</b> 年の人工知能興亡史。<br>カードをクリックで全文、ホバーで速覧、上部ボタンで視点別に絞り込み。'; },
+    lgWorld: '世界のマイルストーン', lgForeign: '海外', lgChina: '中国', lgConcept: '概念', lgRate: '★ 編集者初期評価 · 読者評価受付中',
+    fAll: 'すべて', fWorld: '世界', fForeign: '海外', fChina: '中国',
+    searchPh: 'ノードを検索…（タイトル / 本文 / タグ）',
+    statNodes: function (n) { return '<b>' + n + '</b> ノード'; },
+    statSpan: function (a, b, y) { return '<b>' + a + '—' + b + '</b> ' + y + '年'; },
+    statChina: function (n) { return '<b>' + n + '</b> 中国'; },
+    statForeign: function (n) { return '<b>' + n + '</b> 海外'; },
+    statWorld: function (n) { return '<b>' + n + '</b> 世界'; },
+    statConcept: function (n) { return '<b>' + n + '</b> 概念'; },
+    footTip: function (last) { return '📷 画像枠を用意:node-01.jpg 〜 node-' + last + '.jpg を images フォルダに置けば、リロードで差し替わります。'; },
+    footerLine: '出典:《AI発展タイムライン詳録(1950—未来)・改訂版》· スターは編集者初期評価、ホバーカードと操作は付録二に準拠。',
+    readMore: '全文を読む', hcHead: '速覧 · HOVER CARD',
+    badgeConcept: '🧠 概念ノード', badgeGossip: '🍵 ゴシップ', badgeFlavor: '🍿 花辺', futureNode: '未来ノード',
+    nodeWord: 'ノード', gossipTag: 'ゴシップ', editorRating: '編集者評価', conceptTag: '🧠 概念ノード',
+    prevNode: '‹ 前へ', nextNode: '次へ ›',
+    rateReader: '読者評価', rateHint: 'クリックで評価(ローカル保存)',
+    rateDone: function (v) { return 'あなたの評価:' + v + '★'; },
+    rateThanks: function (v) { return 'ありがとう!' + v + '★'; },
+    photoHave: 'このノードの画像', photoWanted: function (p) { return '画像募集中:' + p; }, photoNone: '画像は未設定',
+    bioTitle: '人物略歴',
+    backTo: '← タイムラインへ戻る', related: '関連イベント', relatedSub: '続けて読む', relRead: '読む ›',
+    hintWorld: function (n) { return '世界ノード ' + n + ' 件をハイライト(青)'; },
+    hintForeign: function (n, a, b) { return n + ' 件をハイライト(海外 ' + a + ' + 概念 ' + b + '、橙)'; },
+    hintChina: function (n) { return '中国ノード ' + n + ' 件をハイライト(赤)'; },
+    countHits: function (n) { return n + ' 件ヒット'; },
+    langNote: 'ⓘ 本文は中国語の原文です。'
+  }
+};
+
+let LANG='zh';
+const U=()=>UI[LANG]||UI.zh;
+const trNode=d=>{const x=I18N_NODES[LANG]&&I18N_NODES[LANG].nodes&&I18N_NODES[LANG].nodes[d.n];return x?{title:x.t,hover:x.h}:{title:d.title,hover:d.hover};};
+const trEra=key=>{const z=ERA_META[key]||{};if(LANG==='zh'||!I18N_ERAS[LANG])return z;const y=(String(z.years||'').match(/(19|20)\d{2}/)||[''])[0];const e=I18N_ERAS[LANG][y];return e?{no:z.no,years:z.years,title:e.t,note:e.n}:z;};
+
 /* ---------- 渲染时间轴 ---------- */
 const tl = document.getElementById('timeline');
 function starStr(n,cls){let s='';for(let i=1;i<=5;i++)s+=`<span class="${i<=n?'':'off'}">★</span>`;return s}
 function catClass(c){return c==='concept'?'concept':c}
 NODES.forEach((d,i)=>{
   if(ERAS[d.n]){const e=document.createElement('div');e.className='era';
-    const mt=ERA_META[d.n]||{},ys=String(ERAS[d.n]).match(/\d{4}/g)||[],yr=mt.years||ys.join('—');
+    const mt=trEra(d.n),ys=String(ERAS[d.n]).match(/\d{4}/g)||[],yr=mt.years||ys.join('—');
     e.dataset.year=(String(mt.years||'').match(/(19|20)\d{2}/)||[''])[0];
     e.dataset.era=String(Object.keys(ERAS).indexOf(String(d.n)));
     e.innerHTML=`<div class="era-hero"><div class="era-no">${mt.no||''}</div>
@@ -833,20 +952,20 @@ NODES.forEach((d,i)=>{
   el.dataset.cat=catClass(d.cat);
   el.innerHTML=`
     <div class="node-dot"></div>
-    ${d.concept?`<div class="corner-badge">🧠 概念节点</div>`:''}
-    ${d.gossip?`<div class="corner-badge gossip-tag">🍵 八卦·小节点</div>`:''}
-    ${d.flavor?`<div class="corner-badge flavor-badge">🍿 花边</div>`:''}
+    ${d.concept?`<div class="corner-badge">${U().badgeConcept}</div>`:''}
+    ${d.gossip?`<div class="corner-badge gossip-tag">${U().badgeGossip}</div>`:''}
+    ${d.flavor?`<div class="corner-badge flavor-badge">${U().badgeFlavor}</div>`:''}
     <div class="card${d.flavor?' flavor-card':''}" data-n="${d.n}">
       <div class="card-top">
         ${brandTag(d)}
         <span class="date">${d.date}</span>
         <span class="tag ${catClass(d.cat)}">${d.catLabel}</span>
-        <span class="stars">${d.stars?starStr(d.stars):'未来节点'}</span>
+        <span class="stars">${d.stars?starStr(d.stars):U().futureNode}</span>
       </div>
-      <h3>${fmt(d.title)}</h3>
-      ${d.flavor?`<div class="flavor-intro">${fmt(d.hover)}</div><div class="flavor-more">阅读全文</div>`:`<div class="hovercard">
+      <h3>${fmt(trNode(d).title)}</h3>
+      ${d.flavor?`<div class="flavor-intro">${fmt(trNode(d).hover)}</div><div class="flavor-more">${U().readMore}</div>`:`<div class="hovercard">
         <div class="hc-bg" id="hcbg-${d.n}"><div class="ph">${d.badge}</div></div>
-        <div class="hc-txt"><div class="hc-head">速览 · HOVER CARD</div>${fmt(d.hover)}</div>
+        <div class="hc-txt"><div class="hc-head">${U().hcHead}</div>${fmt(trNode(d).hover)}</div>
       </div>`}
     </div>`;
   tl.appendChild(el);
@@ -927,37 +1046,38 @@ function openModal(n){
   let html=`
     <button class="m-close" onclick="closeModal()">✕</button>
     <div class="m-head">
-      <div class="m-date">节点 ${String(d.n).padStart(2,'0')} / ${NODES[NODES.length-1].n} · ${d.date}${d.gossip?' · 八卦趣闻':''}</div>
-      <h2>${brandTag(d,'lg')}${fmt(d.title)}</h2>
+      <div class="m-date">${U().nodeWord} ${String(d.n).padStart(2,'0')} / ${NODES[NODES.length-1].n} · ${d.date}${d.gossip?' · '+U().gossipTag:''}</div>
+      <h2>${brandTag(d,'lg')}${fmt(trNode(d).title)}</h2>
       <div class="m-meta">
         <span class="tag ${catClass(d.cat)}" style="background:${catBg[catClass(d.cat)]};color:${catC[catClass(d.cat)]}">${d.catLabel}</span>
-        ${d.stars?`<span class="stars">编辑初评 ${starStr(d.stars)}</span>`:''}
-        ${d.concept?`<span class="tag concept">🧠 概念节点</span>`:''}
+        ${d.stars?`<span class="stars">${U().editorRating} ${starStr(d.stars)}</span>`:''}
+        ${d.concept?`<span class="tag concept">${U().conceptTag}</span>`:''}
       </div>
     </div>
     ${d.precise?`<div class="m-precise">⏱ ${fmt(d.precise)}</div>`:''}
     <div class="m-photo ${d.chess?'ph-chess':''}" id="mphoto">
       ${d._img?`<img src="${d._img}">`:`<div class="ph">${d.badge}</div>`}
-      <div class="ph-note">📷 ${d._img?'本节点配图':(d.photo?'配图征集中:'+d.photo:'本节点暂无指定配图')}</div>
+      <div class="ph-note">📷 ${d._img?U().photoHave:(d.photo?U().photoWanted(d.photo):U().photoNone)}</div>
     </div>
+    ${LANG!=='zh'?`<div class="lang-note">${U().langNote}</div>`:''}
     <div class="m-story">${d.story.map(s=>(s.h?`<h4>▸ ${s.h}</h4>`:'')+`<p>${fmt(s.t)}</p>`).join('')}</div>
-    ${d.bio?`<div class="m-bio"><div class="b-name">👤 人物生平 · ${d.bio.name}</div>${d.bio.text}</div>`:''}
+    ${d.bio?`<div class="m-bio"><div class="b-name">👤 ${U().bioTitle} · ${d.bio.name}</div>${d.bio.text}</div>`:''}
     ${d.links&&d.links.length?`<div class="m-links">${d.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${fmt(l.label||l.title||l.url)}</a>`).join('')}</div>`:''}
     <div class="m-rate">
-      <span>编辑初评:<span class="edit-stars">${d.stars?starStr(d.stars):'—'}</span></span>
-      <span>读者评分:<span class="rate-btns" id="ratebtns">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${(ratings[d.n]||0)>=v?'on':''}">★</button>`).join('')}</span>
-      <span class="rate-msg" id="ratemsg">${ratings[d.n]?`你评了 ${ratings[d.n]} 星`:'点击打分(存本地浏览器)'}</span></span>
+      <span>${U().editorRating}:<span class="edit-stars">${d.stars?starStr(d.stars):'—'}</span></span>
+      <span>${U().rateReader}:<span class="rate-btns" id="ratebtns">${[1,2,3,4,5].map(v=>`<button data-v="${v}" class="${(ratings[d.n]||0)>=v?'on':''}">★</button>`).join('')}</span>
+      <span class="rate-msg" id="ratemsg">${ratings[d.n]?U().rateDone(ratings[d.n]):U().rateHint}</span></span>
     </div>
     <div class="m-nav">
-      <button onclick="stepModal(-1)" ${d.n===1?'disabled':''}>‹ 上一节点</button>
-      <button onclick="stepModal(1)" ${d.n===NODES[NODES.length-1].n?'disabled':''}>下一节点 ›</button>
+      <button onclick="stepModal(-1)" ${d.n===1?'disabled':''}>${U().prevNode}</button>
+      <button onclick="stepModal(1)" ${d.n===NODES[NODES.length-1].n?'disabled':''}>${U().nextNode}</button>
     </div>`;
   modal.innerHTML=html;overlay.classList.add('open');document.body.style.overflow='hidden';
   overlay.scrollTop=0;modal.scrollTop=0;
   modal.querySelector('.m-close').onclick=closeModal;
   modal.querySelectorAll('.rate-btns button').forEach(b=>b.onclick=()=>{
     ratings[d.n]=+b.dataset.v;localStorage.setItem(RKEY,JSON.stringify(ratings));
-    document.getElementById('ratemsg').textContent=`感谢评分!你给了 ${b.dataset.v} 星`;
+    document.getElementById('ratemsg').textContent=U().rateThanks(b.dataset.v);
     modal.querySelectorAll('.rate-btns button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=+b.dataset.v));
   });
 }
@@ -985,25 +1105,26 @@ function buildDetail(d){
   const relNodes=(d.related||[]).map(t=>NODES.find(x=>x.title.includes(t))).filter(Boolean).slice(0,4);
   const relHtml=relNodes.map(r=>`<a class="d-rel" href="#/d/${r.n}">
       <div class="d-rel-date">${r.date} · ${r.catLabel}</div>
-      <div class="d-rel-title">${fmt(r.title)}</div>
-      <div class="d-rel-more">阅读 ›</div>
+      <div class="d-rel-title">${fmt(trNode(r).title)}</div>
+      <div class="d-rel-more">${U().relRead}</div>
     </a>`).join('');
-  return `<div class="d-back"><a href="#/">← 返回时间轴</a></div>
+  return `<div class="d-back"><a href="#/">${U().backTo}</a></div>
     <div class="d-meta">
       ${brandTag(d,'lg')}
       <span class="date">${d.date}</span>
       <span class="tag ${catClass(d.cat)}">${d.catLabel}</span>
-      ${d.stars?`<span class="stars">编辑初评 ${starStr(d.stars)}</span>`:''}
-      ${d.flavor?`<span class="tag flavor-inline">🍿 花边</span>`:''}
+      ${d.stars?`<span class="stars">${U().editorRating} ${starStr(d.stars)}</span>`:''}
+      ${d.flavor?`<span class="tag flavor-inline">${U().badgeFlavor}</span>`:''}
     </div>
-    <h1 class="d-title">${fmt(d.title)}</h1>
+    <h1 class="d-title">${fmt(trNode(d).title)}</h1>
     ${d.precise?`<div class="d-precise">⏱ ${fmt(d.precise)}</div>`:''}
     ${img?`<div class="d-cover"><img src="${img}" alt=""></div>`:''}
+    ${LANG!=='zh'?`<div class="lang-note">${U().langNote}</div>`:''}
     <div class="d-story">${d.story.map(s=>(s.h?`<h4>▸ ${s.h}</h4>`:'')+`<p>${fmt(s.t)}</p>`).join('')}</div>
-    ${d.bio?`<div class="d-bio"><div class="b-name">👤 人物生平 · ${d.bio.name}</div>${d.bio.text}</div>`:''}
+    ${d.bio?`<div class="d-bio"><div class="b-name">👤 ${U().bioTitle} · ${d.bio.name}</div>${d.bio.text}</div>`:''}
     ${d.links&&d.links.length?`<div class="d-links">${d.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${fmt(l.label||l.title||l.url)}</a>`).join('')}</div>`:''}
-    ${relNodes.length?`<div class="d-related"><h3>相关事件<span>继续读下去</span></h3><div class="d-rel-grid">${relHtml}</div></div>`:''}
-    <div class="d-back" style="margin-top:40px"><a href="#/">← 返回时间轴</a></div>`;
+    ${relNodes.length?`<div class="d-related"><h3>${U().related}<span>${U().relatedSub}</span></h3><div class="d-rel-grid">${relHtml}</div></div>`:''}
+    <div class="d-back" style="margin-top:40px"><a href="#/">${U().backTo}</a></div>`;
 }
 /* 详情页也跟着节点的时代换背景皮肤 */
 let eraBefore=null;
@@ -1046,36 +1167,41 @@ routeDetail();
 const fhint=document.getElementById('fhint');
 const CATN={world:0,foreign:0,china:0,concept:0};
 NODES.forEach(d=>{CATN[d.cat]=(CATN[d.cat]||0)+1;});
-const HINTS={
-  world:`高亮 ${CATN.world} 个世界节点(蓝色)`,
-  foreign:`高亮 ${CATN.foreign+CATN.concept} 个(国外 ${CATN.foreign} + 概念 ${CATN.concept},橙色)`,
-  china:`高亮 ${CATN.china} 个国内节点(红色)`
-};
+function hintFor(f){
+  const u=U();
+  if(f==='world') return u.hintWorld(CATN.world);
+  if(f==='foreign') return u.hintForeign(CATN.foreign+CATN.concept, CATN.foreign, CATN.concept);
+  if(f==='china') return u.hintChina(CATN.china);
+  return '';
+}
 
-/* ---------- 统计数字：一律从 NODES 动态算，别再写死 ---------- */
-(function(){
+var YEARSPAN=0;
+function renderStats(){
+  const u=U();
   const years=[];
   NODES.forEach(d=>{(String(d.date).match(/(19|20)\d{2}/g)||[]).forEach(y=>years.push(+y));});
   const y0=Math.min.apply(null,years), y1=Math.max.apply(null,years);
+  YEARSPAN=y1-y0;
   const hs=document.getElementById('hstats');
   if(hs) hs.innerHTML=
-    `<span class="stat"><b>${NODES.length}</b> 个节点</span>`+
-    `<span class="stat"><b>${y0}—${y1}</b> 跨越 ${y1-y0} 年</span>`+
-    `<span class="stat"><b>${CATN.china}</b> 个国内节点</span>`+
-    `<span class="stat"><b>${CATN.foreign}</b> 个国外节点</span>`+
-    `<span class="stat"><b>${CATN.world}</b> 个世界节点</span>`+
-    `<span class="stat"><b>${CATN.concept}</b> 个概念节点</span>`;
+    '<span class="stat">'+u.statNodes(NODES.length)+'</span>'+
+    '<span class="stat">'+u.statSpan(y0,y1,y1-y0)+'</span>'+
+    '<span class="stat">'+u.statChina(CATN.china)+'</span>'+
+    '<span class="stat">'+u.statForeign(CATN.foreign)+'</span>'+
+    '<span class="stat">'+u.statWorld(CATN.world)+'</span>'+
+    '<span class="stat">'+u.statConcept(CATN.concept)+'</span>';
   const hc=document.getElementById('hcnt'); if(hc) hc.textContent=NODES.length;
   const hy=document.getElementById('hyrs'); if(hy) hy.textContent=y1-y0;
   const tip=document.getElementById('foottip');
-  if(tip) tip.textContent=`📷 配图位已预留：把照片命名为 node-01.jpg ~ node-${String(NODES[NODES.length-1].n).padStart(2,'0')}.jpg 放入同目录 images 文件夹，刷新即自动替换占位图`;
-})();
+  if(tip) tip.textContent=u.footTip(String(NODES[NODES.length-1].n).padStart(2,'0'));
+}
+renderStats();
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
   const f=b.dataset.f;
   tl.className='timeline'+(f==='all'?'':' f-'+f);
-  fhint.textContent=f==='all'?'':HINTS[f];
+  fhint.textContent=f==='all'?'':hintFor(f);
 });
 
 /* ===== 美化补丁：滚动入场动画 2026-10-28 ===== */
@@ -1126,9 +1252,54 @@ document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
         el.classList.toggle('search-hide', !hit);
         if(hit) shown++;
       });
-      if(qc) qc.textContent = k ? ('命中 '+shown+' 条') : '';
+      if(qc) qc.textContent = k ? U().countHits(shown) : '';
     });
   }
+})();
+
+/* ---------- 多语言切换 2026-12-15 ---------- */
+const LANG_KEY='ai-timeline-lang';
+function applyLang(lang){
+  if(!UI[lang]) lang='zh';
+  LANG=lang;
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  if(document.documentElement) document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+  var u=UI[lang];
+  document.title = u.docTitle;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(u[k]!=null && typeof u[k]==='string') el.textContent=u[k]; });
+  var ht=document.getElementById('hTitle'); if(ht) ht.textContent=u.siteTitle;
+  var hss=document.querySelectorAll('.h-sub'); if(hss[0]) hss[0].innerHTML=u.hSub(NODES.length, (YEARSPAN||80));
+  var qi=document.getElementById('q'); if(qi) qi.placeholder=u.searchPh;
+  if(typeof renderStats==='function') renderStats();
+  var ekeys=Object.keys(ERA_META).map(Number).sort(function(a,b){return a-b;});
+  document.querySelectorAll('.era').forEach(function(el){
+    var idx=+el.dataset.era; var key=ekeys[idx]; if(key==null) return;
+    var mt=trEra(key);
+    var tt=el.querySelector('.era-title'); if(tt) tt.textContent=mt.title||'';
+    var nn=el.querySelector('.era-note'); if(nn) nn.textContent=mt.note||'';
+  });
+  document.querySelectorAll('.card').forEach(function(c){
+    var d=NODES.find(function(x){return x.n===+c.dataset.n;}); if(!d) return;
+    var t=trNode(d);
+    var h3=c.querySelector('h3'); if(h3) h3.innerHTML=fmt(t.title);
+    var fi=c.querySelector('.flavor-intro'); if(fi) fi.innerHTML=fmt(t.hover);
+    var hc=c.querySelector('.hc-txt'); if(hc) hc.innerHTML='<div class="hc-head">'+u.hcHead+'</div>'+fmt(t.hover);
+    var fm=c.querySelector('.flavor-more'); if(fm) fm.textContent=u.readMore;
+  });
+  var fl=document.getElementById('footline'); if(fl) fl.textContent=u.footerLine;
+  var acts=document.querySelectorAll('.fbtn.active'); if(acts[0] && fhint){ var f=acts[0].dataset.f; fhint.textContent = f==='all' ? '' : hintFor(f); }
+  if(overlay && overlay.classList.contains('open') && cur) openModal(cur);
+  if(detailEl && document.body.classList.contains('detail-open')){
+    var m=(location.hash||'').match(/#\/d\/(\d+)/);
+    if(m){ var dd=NODES.find(function(x){return x.n===+m[1];}); if(dd) showDetail(dd); }
+  }
+  var qbox=document.getElementById('q'); if(qbox && qbox.value && qbox.dispatchEvent) qbox.dispatchEvent(new Event('input'));
+  document.querySelectorAll('#langSwitch button').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===lang); });
+}
+(function(){
+  var saved=null; try{ saved=localStorage.getItem(LANG_KEY); }catch(e){}
+  applyLang(saved||'zh');
+  document.querySelectorAll('#langSwitch button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.dataset.lang); }); });
 })();
 </script>
 
