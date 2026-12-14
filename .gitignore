@@ -3,3 +3,7 @@ _tmp*
 Thumbs.db
 Desktop.ini
 node_modules/
+# 2026-10-29：curl 误产的 GitHub cookie 罐，绝不能进仓库
+http.sslBackend*
+
+*.bak-*
